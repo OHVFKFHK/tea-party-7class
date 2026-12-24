@@ -2,1428 +2,1388 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Новогоднее чаепитие 7 класс • 25 декабря</title>
   <style>
-    /* Премиальная изумрудно-бордовая и золотая палитра */
     :root {
-      --bg-pine-dark: #071913;
-      --bg-pine: #0f3629;
-      --bg-emerald: #144d3a;
-      --bg-burgundy: #481122;
-      --bg-burgundy-deep: #240811;
-      --gold: #f5b72f;
-      --gold-light: #ffe08a;
-      --cream: #fff9ef;
-      --muted: rgba(255, 249, 239, 0.78);
-      --glass: rgba(10, 30, 23, 0.72);
-      --border: rgba(245, 183, 47, 0.34);
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --bg1: #0b241d;
+      --bg2: #122a22;
+      --bg3: #3d0f1d;
+      --card: rgba(16, 40, 33, 0.9);
+      --card-border: rgba(242, 199, 92, 0.42);
+      --gold: #f2c75c;
+      --gold2: #ffd97d;
+      --emerald: #1f8a65;
+      --emerald-bright: #2ac48d;
+      --burgundy: #8f1d3b;
+      --burgundy-bright: #c42b52;
+      --text: #fff9ec;
+      --muted: #cfe0d7;
+      --shadow: 0 12px 35px rgba(0, 0, 0, 0.48);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html { scroll-behavior: smooth; }
-
+    * { box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      color: var(--cream);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text);
       background:
-        radial-gradient(circle at 12% 10%, rgba(245, 183, 47, 0.16), transparent 34%),
-        radial-gradient(circle at 88% 12%, rgba(244, 63, 94, 0.22), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(20, 77, 58, 0.45), transparent 50%),
-        linear-gradient(145deg, var(--bg-pine-dark) 0%, var(--bg-pine) 45%, var(--bg-burgundy) 85%, var(--bg-burgundy-deep) 100%);
+        radial-gradient(circle at 12% 18%, rgba(31, 138, 101, 0.5), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(143, 29, 59, 0.6), transparent 45%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 48%, var(--bg3));
+      min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-      line-height: 1.45;
     }
 
-    /* Фоновые холсты: снег и салют конфетти */
-    #snow-canvas, #confetti-canvas {
+    /* Снег и конфетти */
+    #snow, #confetti {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
     }
-    #snow-canvas { z-index: 0; }
-    #confetti-canvas { z-index: 65; }
+    #snow { z-index: 1; }
+    #confetti { z-index: 9999; }
 
-    /* Мигающая новогодняя гирлянда сверху */
+    /* Новогодняя гирлянда сверху */
     .garland {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 32px;
+      position: relative;
+      z-index: 5;
       display: flex;
       justify-content: space-around;
-      align-items: flex-start;
-      padding: 0 8px;
-      z-index: 45;
-      pointer-events: none;
-    }
-    .garland::before {
-      content: '';
-      position: absolute;
-      top: 5px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: rgba(255, 224, 138, 0.38);
-    }
-    .bulb {
-      width: 11px;
-      height: 16px;
-      margin-top: 6px;
-      border-radius: 50% 50% 55% 55%;
-      position: relative;
-      animation: twinkle 1.6s infinite ease-in-out alternate;
-    }
-    .bulb::before {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: 2.5px;
-      width: 6px;
-      height: 4px;
-      background: #1f2937;
-      border-radius: 2px;
-    }
-    .bulb:nth-child(4n+1) { background: #ff5c77; box-shadow: 0 0 12px #ff5c77; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.35s; }
-    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 0.7s; }
-    .bulb:nth-child(4n)   { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.05s; }
-
-    @keyframes twinkle {
-      from { opacity: 0.38; transform: scale(0.88); }
-      to   { opacity: 1; transform: scale(1.1); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-      0%   { opacity: 0; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    @keyframes crackCookie {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      20% { transform: scale(1.15) rotate(-14deg); }
-      45% { transform: scale(1.18) rotate(12deg); }
-      70% { transform: scale(1.12) rotate(-8deg); }
-    }
-    .cracking { animation: crackCookie 0.5s ease-in-out; }
-
-    .container {
-      position: relative;
-      z-index: 10;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 46px 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      padding: 22px;
-      animation: fadeUp 0.4s ease;
-    }
-
-    .btn {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 14px;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 11px 18px;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.18s ease, opacity 0.18s ease;
-      color: var(--cream);
-      user-select: none;
-    }
-    .btn:active { transform: scale(0.95); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #f59e0b, #fde047);
-      color: #241603;
-      box-shadow: 0 8px 22px rgba(245, 183, 47, 0.38);
-    }
-    .btn-burgundy {
-      background: linear-gradient(135deg, #9f1239, #e11d48);
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.38);
-    }
-    .btn-emerald {
-      background: linear-gradient(135deg, #047857, #10b981);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.32);
-    }
-    .btn-glass {
-      background: rgba(255, 249, 239, 0.1);
-      border: 1px solid rgba(255, 224, 138, 0.28);
-      color: var(--cream);
-    }
-    .btn-glass:hover:not(:disabled) { background: rgba(255, 249, 239, 0.18); border-color: var(--gold); }
-
-    /* Шапка */
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 28px;
-      position: relative;
+      height: 22px;
+      padding: 0 12px;
+      background: rgba(0,0,0,0.22);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
       overflow: hidden;
     }
-    .hero::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #e11d48, var(--gold), #10b981, var(--gold), #e11d48);
+    .bulb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: twinkle 1.8s infinite ease-in-out alternate;
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--gold-light);
-      background: rgba(245, 183, 47, 0.16);
-      border: 1px solid rgba(245, 183, 47, 0.5);
-      margin-bottom: 10px;
+    .bulb:nth-child(4n+1) { background: #ffd97d; box-shadow: 0 0 12px #ffd97d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #2ac48d; box-shadow: 0 0 12px #2ac48d; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #74d4ff; box-shadow: 0 0 12px #74d4ff; animation-delay: 1.2s; }
+    @keyframes twinkle {
+      from { opacity: 0.45; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.18); }
     }
-    .hero h1 {
-      font-size: clamp(24px, 4.3vw, 42px);
-      font-weight: 900;
-      background: linear-gradient(135deg, #fff9ef, #ffe08a);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.15;
-    }
-    .hero p { margin-top: 8px; color: var(--muted); font-size: 15px; max-width: 600px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .hero-actions .btn { padding: 14px 24px; font-size: 15px; border-radius: 16px; }
 
-    /* Табло команд */
-    .scoreboard-head {
+    /* Растяжка на всю 55" доску */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px 18px 86px;
+    }
+
+    header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
     }
-    .scoreboard-head h2 { font-size: 20px; font-weight: 900; color: var(--gold-light); }
-    .scoreboard-head p { font-size: 13px; color: var(--muted); }
-    .teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; }
-    .team-card {
-      position: relative;
-      background: rgba(5, 18, 13, 0.62);
-      border: 1.5px solid rgba(245, 183, 47, 0.24);
-      border-radius: var(--radius-lg);
-      padding: 15px;
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.2vw, 36px);
+      background: linear-gradient(90deg, var(--gold2), #fff, var(--gold));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: clamp(13px, 1vw, 17px);
+      color: var(--muted);
+    }
+
+    .header-actions {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .team-card.leader {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(245, 183, 47, 0.32), 0 0 24px rgba(245, 183, 47, 0.22);
-    }
-    .leader-tag {
-      position: absolute;
-      top: -11px; right: 14px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #241603;
-      font-size: 11px; font-weight: 900;
-      padding: 2px 10px; border-radius: 999px;
-    }
-    .team-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .team-name {
-      flex: 1; min-width: 0; font-size: 16px; font-weight: 800; color: #fff6dc;
-      border-bottom: 1.5px dashed rgba(255, 224, 138, 0.3); padding-bottom: 2px; outline: none;
-    }
-    .team-score { font-size: 30px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .team-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .team-controls .btn { padding: 8px 4px; font-size: 13px; }
-
-    /* Сетка из 20 игр */
-    .tabs-title {
-      text-align: center; font-size: 12px; font-weight: 900; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 12px;
-    }
-    .tabs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .tab-btn {
-      background: rgba(255, 249, 239, 0.07);
-      border: 1px solid rgba(245, 183, 47, 0.24);
-      color: #fef3c7; border-radius: 13px; padding: 9px 11px;
-      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; gap: 6px; text-align: left;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #047857, #be123c);
-      border-color: var(--gold-light); color: #fff;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
 
-    /* Рабочая панель игры */
-    .panel-area { min-height: 360px; padding: 26px; }
-    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-    .panel-head h2 { font-size: clamp(22px, 3vw, 29px); font-weight: 900; color: var(--gold-light); }
-    .counter-pill {
-      padding: 5px 13px; border-radius: 999px;
-      background: rgba(245, 183, 47, 0.18); border: 1px solid rgba(245, 183, 47, 0.45);
-      color: var(--gold-light); font-size: 12px; font-weight: 800;
+    /* Бегущая строка */
+    .ticker-wrap {
+      background: rgba(143, 29, 59, 0.45);
+      border: 1px solid rgba(242,199,92,0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      white-space: nowrap;
     }
-    .panel-desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
-    .stage-box {
-      background: rgba(4, 15, 11, 0.62);
-      border: 1.5px solid rgba(245, 183, 47, 0.28);
-      border-radius: 22px; padding: 28px 20px; text-align: center; margin-bottom: 18px;
+    .ticker {
+      display: inline-block;
+      padding: 6px 0;
+      font-size: clamp(14px, 1.1vw, 19px);
+      font-weight: 700;
+      color: var(--gold2);
+      animation: marquee 28s linear infinite;
     }
-    .big-text { font-size: clamp(20px, 3.2vw, 32px); font-weight: 900; color: #fff; line-height: 1.32; }
-    .emoji-hero { display: block; font-size: clamp(44px, 7vw, 68px); margin-bottom: 10px; }
-    .blurred { filter: blur(12px); user-select: none; }
-    .answer-box {
-      display: none; margin-top: 16px; padding: 13px 16px; border-radius: 14px;
-      font-weight: 800; font-size: 15px;
-      border: 1px solid rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.22); color: #d1fae5;
-    }
-    .answer-box.show { display: block; animation: popIn 0.25s ease; }
-    .answer-box.bad { border-color: rgba(251, 113, 133, 0.6); background: rgba(244, 63, 94, 0.24); color: #ffe4e6; }
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-
-    /* Колесо фортуны */
-    .wheel-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
-    @media (max-width: 780px) { .wheel-layout { grid-template-columns: 1fr; } }
-    .wheel-wrap { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; margin: 0 auto; }
-    #wheel-canvas { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 0 6px var(--gold), 0 14px 34px rgba(0,0,0,0.5); }
-    .wheel-pointer {
-      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent;
-      border-top: 30px solid #f43f5e; z-index: 4;
+    @keyframes marquee {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
     }
 
-    /* Варианты ответов, Табу, Это или то */
-    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 16px; }
-    .opt-btn { justify-content: flex-start; text-align: left; padding: 13px 15px; font-size: 14px; background: rgba(255, 249, 239, 0.08); border: 1.5px solid rgba(245, 183, 47, 0.25); color: #fff; border-radius: 14px; }
-    .opt-btn.correct { background: rgba(16, 185, 129, 0.34); border-color: #34d399; }
-    .opt-btn.wrong { background: rgba(244, 63, 94, 0.32); border-color: #fb7185; }
-    .opt-letter { width: 26px; height: 26px; border-radius: 50%; background: rgba(245, 183, 47, 0.2); border: 1px solid rgba(245, 183, 47, 0.45); color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; flex-shrink: 0; }
-    .chips-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-    .chip-bad { background: rgba(244, 63, 94, 0.22); border: 1px solid rgba(251, 113, 133, 0.55); color: #ffe4e6; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
-    .versus-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; }
-    @media (max-width: 640px) { .versus-grid { grid-template-columns: 1fr; } }
-    .versus-card { background: rgba(255, 249, 239, 0.08); border: 1.5px solid rgba(245, 183, 47, 0.35); border-radius: 16px; padding: 22px 14px; font-size: clamp(18px, 2.5vw, 23px); font-weight: 900; color: #fff3d1; }
-    .versus-or { font-weight: 900; color: var(--gold); font-size: 18px; }
+    button, input, select { font-family: inherit; }
 
-    /* Таблица победителей */
-    .table-wrap { overflow-x: auto; max-width: 760px; margin: 0 auto 20px; border-radius: 18px; border: 1.5px solid rgba(245, 183, 47, 0.38); background: rgba(4, 15, 11, 0.62); }
-    table.winners-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .winners-table th { padding: 13px 15px; font-size: 12px; text-transform: uppercase; color: var(--gold-light); background: rgba(245, 183, 47, 0.16); border-bottom: 1px solid rgba(245, 183, 47, 0.3); }
-    .winners-table td { padding: 14px 15px; border-bottom: 1px solid rgba(245, 183, 47, 0.14); font-weight: 800; }
-    .winners-table tr.first-place { background: rgba(245, 183, 47, 0.2); }
-    .status-pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 900; }
-    .status-win { background: var(--gold); color: #241603; }
-    .status-prize { background: rgba(16, 185, 129, 0.26); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.45); }
-    .status-part { background: rgba(255, 255, 255, 0.12); color: #fef3c7; }
-    .fortune-cookie { font-size: 86px; cursor: pointer; display: inline-block; user-select: none; }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: clamp(14px, 1vw, 17px);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.16); }
+    .btn:active { transform: translateY(0); }
+    .btn-gold {
+      background: linear-gradient(135deg, #d6a235, #f5cf6e);
+      color: #211604;
+      border-color: #ffe399;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-bright));
+      color: #fff;
+      border-color: rgba(255,255,255,0.28);
+    }
+    .btn-burgundy {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-bright));
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .btn-sm { padding: 7px 11px; font-size: clamp(12px, 0.9vw, 15px); border-radius: 10px; }
 
-    /* Плавающие доки (#dock скрывается сразу в режиме пульта) */
-    .dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    /* Сетка на всю ширину 55" */
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(340px, 24%) 1fr minmax(300px, 22%);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 1200px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      pointer-events: none;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: clamp(17px, 1.3vw, 23px);
+      color: var(--gold2);
     }
-    .dock > * { pointer-events: auto; }
-    .dock-left { display: flex; flex-direction: column; gap: 6px; }
-    .secret-dock { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .secret-btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1.5px solid rgba(245, 183, 47, 0.38);
-      background: rgba(10, 30, 23, 0.9); color: #fff; font-size: 18px;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .stop-song-btn { display: none; border-radius: 999px; padding: 9px 15px; font-size: 13px; }
-    .stop-song-btn.show { display: inline-flex; animation: popIn 0.25s ease; }
 
-    .toast {
-      position: fixed; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 95;
-      background: var(--bg-pine-dark); border: 1.5px solid var(--gold); color: var(--cream);
-      padding: 11px 16px; border-radius: 14px; font-weight: 800; font-size: 13px;
-      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.22s ease;
+    /* Конкурсы */
+    .contests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .contest-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-size: clamp(13px, 0.95vw, 16px);
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .contest-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(242,199,92,0.5); }
+    .contest-btn.active {
+      background: linear-gradient(135deg, var(--burgundy), #197555);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(242, 199, 92, 0.32);
+    }
 
-    /* Модальные окна */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80;
-      background: rgba(4, 12, 9, 0.84); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 460px;
-      background: linear-gradient(155deg, #0d2b20, #3a0d1b);
-      border: 2px solid var(--gold); border-radius: 24px; padding: 24px 20px; text-align: center;
-      animation: popIn 0.25s ease;
-    }
-    .modal-input {
-      width: 100%; margin: 14px 0 8px; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px solid rgba(245, 183, 47, 0.45); background: rgba(0, 0, 0, 0.4);
-      color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; text-align: center; outline: none;
-    }
-    .modal-error { min-height: 18px; font-size: 13px; font-weight: 700; color: #fda4af; margin-bottom: 10px; }
-
-    /* УГАР-ТВ */
-    .video-card { width: 100%; max-width: 900px; background: #09090b; border: 2px solid var(--gold); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .video-stage { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; border: 1px solid rgba(245, 183, 47, 0.4); }
-    #tv-canvas { width: 100%; height: 100%; display: block; }
-    .video-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-
-    /* Режим пульта (?remote=7A25) */
-    .hidden { display: none !important; }
-    #remoteView {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 44px 14px calc(64px + env(safe-area-inset-bottom));
-      position: relative;
-      z-index: 20;
+    /* Колесо */
+    .wheel-wrap {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .wheel-pointer {
+      width: 0; height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid var(--gold2);
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+      margin-bottom: -14px;
+      z-index: 2;
+    }
+    #wheelCanvas {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(242,199,92,0.5), 0 10px 30px rgba(0,0,0,0.55);
+    }
+
+    /* Центральная карточка задания под 55" */
+    .turn-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(242,199,92,0.24), rgba(42,196,141,0.24));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      font-size: clamp(18px, 1.4vw, 26px);
+      font-weight: 800;
+    }
+    .turn-banner.show { display: flex; flex-wrap: wrap; }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(242, 199, 92, 0.16);
+      border: 1px solid rgba(242, 199, 92, 0.45);
+      color: var(--gold2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: clamp(13px, 1vw, 17px);
+      font-weight: 700;
+    }
+
+    .task-box {
+      background: rgba(7, 22, 18, 0.78);
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: clamp(20px, 2.2vw, 36px);
+      margin-bottom: 16px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .task-q {
+      font-size: clamp(24px, 2.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 24px;
+      text-align: center;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-    .remote-code { font-size: 38px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); margin: 4px 0; }
-    .remote-link {
-      width: 100%; margin: 10px 0 12px; padding: 10px; border-radius: 10px;
-      border: 1px solid rgba(245, 183, 47, 0.38); background: rgba(0, 0, 0, 0.4);
-      color: #fef3c7; font-family: monospace; font-size: 12px; word-break: break-all;
+    @media (max-width: 720px) {
+      .options-grid { grid-template-columns: 1fr; }
     }
-    .remote-team-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(0,0,0,0.35); border-radius: 12px; padding: 9px 12px; margin-bottom: 8px;
+    .opt-btn {
+      text-align: center;
+      padding: clamp(16px, 1.5vw, 24px) 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      font-size: clamp(18px, 1.5vw, 28px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .remote-team-row:last-child { margin-bottom: 0; }
-    .media-status {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
-      font-size: 12px; font-weight: 800; background: rgba(245, 183, 47, 0.16);
-      border: 1px solid rgba(245, 183, 47, 0.42); color: var(--gold-light); margin-top: 8px;
+    .opt-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,0.18);
+      border-color: var(--gold);
+      transform: scale(1.015);
     }
-    .media-status.online { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.6); color: #a7f3d0; }
-    .media-status.error { background: rgba(244, 63, 94, 0.22); border-color: rgba(251, 113, 133, 0.65); color: #fecdd3; }
-    .media-video-wrap {
-      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #050d0a;
-      border-radius: 14px; border: 1.5px solid rgba(245, 183, 47, 0.35); overflow: hidden; margin: 10px 0;
+    .opt-btn.correct {
+      background: linear-gradient(135deg, #1b8c63, #27c288) !important;
+      border-color: #9ff7d4 !important;
+      color: #fff !important;
     }
-    .media-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-placeholder {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; padding: 12px; pointer-events: none;
+    .opt-btn.wrong {
+      background: linear-gradient(135deg, #961f3d, #d9385a) !important;
+      border-color: #ff9fb0 !important;
+      color: #fff !important;
     }
-    .url-modal-card {
-      width: 100%; max-width: 980px; height: min(86vh, 740px);
-      background: #090d0b; border: 2px solid var(--gold); border-radius: 22px; padding: 14px;
-      display: flex; flex-direction: column; gap: 10px;
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: clamp(18px, 1.4vw, 26px);
+      font-weight: 800;
+      text-align: center;
+      display: none;
     }
-    .url-frame { flex: 1; width: 100%; border: 1px solid rgba(245, 183, 47, 0.35); border-radius: 14px; background: #fff; }
-    .ptt-btn.active { background: linear-gradient(135deg, #be123c, #f43f5e); color: #fff; box-shadow: 0 0 22px rgba(244, 63, 94, 0.65); }
-    footer { text-align: center; font-size: 13px; color: var(--muted); padding-top: 4px; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(42,196,141,0.24); border: 2px solid #2ac48d; color: #a9ffe0; }
+    .feedback.bad { background: rgba(224,72,98,0.24); border: 2px solid #e04862; color: #ffc2cd; }
+
+    .task-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Таймер */
+    .timer-display {
+      font-size: clamp(32px, 3vw, 52px);
+      font-weight: 900;
+      text-align: center;
+      color: var(--gold2);
+      letter-spacing: 2px;
+      margin: 6px 0 10px;
+      text-shadow: 0 0 14px rgba(242,199,92,0.4);
+    }
+    .timer-display.danger { color: #ff6b85; text-shadow: 0 0 18px rgba(255,77,109,0.6); }
+
+    /* Табло */
+    .team-add { display: flex; gap: 8px; margin-bottom: 10px; }
+    .input {
+      flex: 1;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--gold); }
+
+    .team-list { display: flex; flex-direction: column; gap: 8px; }
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .team-row.active-turn {
+      border-color: var(--gold);
+      background: rgba(242,199,92,0.2);
+      box-shadow: 0 0 14px rgba(242,199,92,0.28);
+    }
+    .team-name { font-weight: 800; font-size: clamp(14px, 1.05vw, 18px); }
+    .team-score { font-size: clamp(20px, 1.5vw, 28px); font-weight: 900; color: var(--gold2); min-width: 44px; text-align: center; }
+    .team-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    /* Нижний док */
+    #dock {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      background: rgba(11, 30, 24, 0.94);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      max-width: 98vw;
+      overflow-x: auto;
+    }
+
+    /* Модалки */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(155deg, #102e25, #2b0f1b);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { margin: 0 0 12px; color: var(--gold2); }
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div id="garland" class="garland" aria-hidden="true"></div>
-  <canvas id="snow-canvas"></canvas>
-  <canvas id="confetti-canvas"></canvas>
-  <div id="toast" class="toast"></div>
+  <canvas id="snow"></canvas>
+  <canvas id="confetti"></canvas>
 
-  <!-- Нижний плавающий док (скрывается сразу при ?remote=) -->
-  <div id="dock" class="dock">
-    <div class="dock-left">
-      <button id="stop-song-btn" class="btn btn-burgundy stop-song-btn" onclick="stopMemeSong(true)">⏹ Стоп</button>
-      <button class="btn btn-glass" style="border-radius:999px; padding:10px 15px; font-size:13px;" onclick="toggleSound()">
-        <span id="sound-icon">🔊</span>
-        <span id="sound-text">Звук: ВКЛ</span>
-      </button>
-    </div>
-    <div class="secret-dock">
-      <button class="secret-btn" onclick="openSecretModal('song')" title="Секрет 1">🤫</button>
-      <button class="secret-btn" onclick="openSecretModal('link')" title="Секрет 2">🎮</button>
-      <button class="secret-btn" onclick="openSecretModal('video')" title="Секрет 3">🎬</button>
-      <button class="btn btn-glass" style="height:40px; padding:0 13px; border-radius:999px; font-size:13px;" onclick="openRemoteModal()">📱 Пульт</button>
-    </div>
-  </div>
+  <!-- Новогодняя гирлянда -->
+  <div class="garland" id="garland"></div>
 
-  <!-- Модальное окно пароля -->
-  <div id="secret-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('secret-modal')">
-    <div class="modal-card">
-      <div id="secret-emoji" style="font-size:44px; margin-bottom:4px;">🤫</div>
-      <h3 id="secret-title" style="font-size:20px; font-weight:900; color:var(--gold-light);">Секретный режим</h3>
-      <p style="font-size:13px; color:var(--muted); margin-top:4px;">Введите секретный пароль:</p>
-      <input id="secret-input" class="modal-input" type="password" placeholder="ПАРОЛЬ..." onkeydown="if(event.key==='Enter') submitSecret()" />
-      <div id="secret-error" class="modal-error"></div>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="submitSecret()">🚀 Войти</button>
-        <button class="btn btn-glass" onclick="closeModal('secret-modal')">Отмена</button>
+  <div class="wrap" id="appRoot">
+    <header>
+      <div class="brand">
+        <h1>🎄 Новогоднее чаепитие 7 класс • 25 декабря</h1>
+        <p>26 конкурсов × 100 заданий (2 600) • Режим 55" доски • Ctrl+Alt+H — хост</p>
       </div>
-    </div>
-  </div>
-
-  <!-- Модальное окно пульта на ПК -->
-  <div id="remote-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('remote-modal')">
-    <div class="modal-card">
-      <div style="font-size:40px; margin-bottom:4px;">📱</div>
-      <h3 style="font-size:20px; font-weight:900; color:var(--gold-light);">Пульт управления</h3>
-      <p style="font-size:13px; color:var(--muted); margin-top:4px;">PeerJS / WebRTC + откат на BroadcastChannel</p>
-      <div id="modal-room-code" class="remote-code">7A25</div>
-      <div id="pc-peer-status" class="media-status">⏳ Инициализация канала…</div>
-      <div id="remote-link-text" class="remote-link"></div>
-      <div id="pc-cam-preview-wrap" class="media-video-wrap hidden">
-        <video id="pc-remote-video" autoplay playsinline></video>
-        <div id="pc-video-placeholder" class="media-placeholder">Ожидание видео с телефона…</div>
-      </div>
-      <div class="btn-row" style="margin-bottom:10px;">
-        <button class="btn btn-emerald" style="padding:8px 12px; font-size:12px;" onclick="togglePcStream('cam')">📹 Моя камера → Телефон</button>
-        <button class="btn btn-glass" style="padding:8px 12px; font-size:12px;" onclick="togglePcStream('mic')">🎙 Мой звук → Телефон</button>
-        <button class="btn btn-glass" style="padding:8px 12px; font-size:12px;" onclick="stopAllPcMedia()">⏹ Стоп медиа</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="copyRemoteLink()">📋 Копировать</button>
-        <button class="btn btn-burgundy" onclick="openRemoteTab()">🔗 Открыть пульт</button>
-        <button class="btn btn-emerald" onclick="reconnectPeer(true)">🔄 Переподключить</button>
-        <button class="btn btn-glass" onclick="closeModal('remote-modal')">Закрыть</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Модальное окно открытия ссылки на доске -->
-  <div id="board-url-modal" class="modal-backdrop" onclick="if(event.target===this) closeBoardUrl()">
-    <div class="url-modal-card">
-      <div class="video-bar">
-        <div id="board-url-title" style="font-size:14px; font-weight:900; color:var(--gold-light); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🌐 Ссылка с пульта</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-gold" style="padding:7px 14px; font-size:13px;" onclick="openBoardUrlExternal()">↗ Открыть в новой вкладке</button>
-          <button class="btn btn-glass" style="padding:7px 14px; font-size:13px;" onclick="closeBoardUrl()">✖ Закрыть</button>
-        </div>
-      </div>
-      <iframe id="board-url-frame" class="url-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-    </div>
-  </div>
-
-  <!-- Оверлей УГАР-ТВ -->
-  <div id="tv-modal" class="modal-backdrop" onclick="if(event.target===this) closeTV()">
-    <div class="video-card">
-      <div class="video-bar">
-        <div style="font-size:15px; font-weight:900; color:var(--gold-light);">📺 УГАР-ТВ • 7 КЛАСС • Прямой эфир</div>
-        <button class="btn btn-glass" style="padding:7px 14px; font-size:13px;" onclick="closeTV()">✖ Закрыть</button>
-      </div>
-      <div class="video-stage"><canvas id="tv-canvas"></canvas></div>
-      <div class="video-bar">
-        <div style="display:flex; gap:8px;">
-          <button id="tv-pause-btn" class="btn btn-gold" onclick="toggleTVPause()">⏸ Пауза</button>
-          <button class="btn btn-burgundy" onclick="restartTV()">🔄 Сначала</button>
-        </div>
-        <span style="font-size:12px; color:var(--muted); font-weight:700;">Автономное диско-шоу со звуком</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Мобильный пульт (?remote=7A25) -->
-  <div id="remoteView" class="hidden">
-    <div class="glass-card" style="text-align:center;">
-      <h2 style="font-size:20px; font-weight:900; color:var(--gold-light);">📱 Пульт ведущего • 7А</h2>
-      <p style="font-size:13px; color:var(--muted); margin-top:4px;">Комната: <strong id="remote-room-label">7A25</strong></p>
-      <div id="remote-conn-status" class="media-status">⏳ Подключение…</div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button class="btn btn-glass" style="padding:7px 13px; font-size:12px;" onclick="reconnectPeer(true)">🔄 Переподключить WebRTC</button>
-      </div>
-    </div>
-    <div class="glass-card">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button class="btn btn-gold" onclick="sendRemote({type:'confetti'})">🧨 Хлопушка</button>
-        <button class="btn btn-burgundy" onclick="sendRemote({type:'winners'})">🏆 Победитель</button>
-        <button class="btn btn-emerald" onclick="sendRemote({type:'next'})">⏭ Дальше</button>
-        <button class="btn btn-glass" onclick="sendRemote({type:'song'})">🎵 Мем-трек</button>
-        <button class="btn btn-glass" onclick="sendRemote({type:'tv'})">🎬 УГАР-ТВ</button>
-        <button class="btn btn-glass" style="color:#fecdd3;" onclick="sendRemote({type:'stop'})">⏹ Стоп звук</button>
-      </div>
-    </div>
-    <div class="glass-card">
-      <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold-light); margin-bottom:8px;">📹 Смотреть камеру</h3>
-      <div class="media-video-wrap">
-        <video id="remote-pc-video" autoplay playsinline></video>
-        <div id="remote-video-placeholder" class="media-placeholder">Нажмите «Камера ПК» или «Моя камера → ПК»</div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-emerald" style="padding:9px 12px; font-size:13px;" onclick="sendRemote({type:'req_pc_cam'})">📹 Камера ПК</button>
-        <button class="btn btn-gold" style="padding:9px 12px; font-size:13px;" onclick="togglePhoneStream('cam')">🤳 Моя камера → ПК</button>
-        <button class="btn btn-glass" style="padding:9px 12px; font-size:13px;" onclick="toggleRemoteVideoMute()" id="remote-vid-mute-btn">🔊 Звук видео</button>
-        <button class="btn btn-glass" style="padding:9px 12px; font-size:13px; color:#fecdd3;" onclick="stopAllPhoneMedia()">⏹ Стоп</button>
-      </div>
-    </div>
-    <div class="glass-card">
-      <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold-light); margin-bottom:10px;">🎙 Связь с ПК</h3>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-        <button id="phone-mic-btn" class="btn btn-glass" onclick="togglePhoneStream('mic')">🎙 Микрофон: ВЫКЛ</button>
-        <button id="phone-listen-btn" class="btn btn-glass" onclick="requestPcAudio()">🎧 Слушать всё с ПК</button>
-      </div>
-      <button id="ptt-btn" class="btn btn-burgundy ptt-btn" style="width:100%; padding:14px;"
-        onmousedown="startPTT()" onmouseup="stopPTT()" onmouseleave="stopPTT()"
-        ontouchstart="event.preventDefault(); startPTT()" ontouchend="stopPTT()" ontouchcancel="stopPTT()">
-        🎤 Удерживай, чтобы говорить на ПК (Push-to-Talk)
-      </button>
-      <audio id="remote-pc-audio" autoplay class="hidden"></audio>
-    </div>
-    <div class="glass-card">
-      <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold-light); margin-bottom:8px;">🌐 Открыть ссылку на доске</h3>
-      <input id="remote-url-input" class="modal-input" style="margin:0 0 10px; font-size:14px;" type="url" placeholder="https://..." onkeydown="if(event.key==='Enter') sendBoardUrl()" />
-      <button class="btn btn-gold" style="width:100%;" onclick="sendBoardUrl()">🚀 Открыть на доске</button>
-    </div>
-    <div class="glass-card">
-      <h3 style="font-size:14px; text-transform:uppercase; color:var(--gold-light); margin-bottom:10px;">🏆 Очки команд</h3>
-      <div id="remote-teams"></div>
-    </div>
-  </div>
-
-  <!-- Основной сайт -->
-  <div id="mainApp" class="container">
-    <header class="glass-card hero">
-      <div>
-        <div class="hero-badge">🎄 Пятница, 25 декабря • 7 класс</div>
-        <h1>🎅 Новогоднее чаепитие &amp; Конкурсы</h1>
-        <p>Праздничный пульт ведущего: 20 интерактивных игр, живое табло команд, хлопушки с салютом и секретные сюрпризы!</p>
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-gold" onclick="launchConfetti(160); playFanfare(); showToast('🧨 Бабах! С наступающим 2027 годом!');">🧨 Хлопушка</button>
-        <button class="btn btn-burgundy" onclick="openWinnersTable(false)">🏆 Победитель</button>
+      <div class="header-actions">
+        <button class="btn btn-gold" id="btnAutoScoreHeader">⚡ Авто-баллы</button>
+        <button class="btn btn-emerald" id="btnFullscreen">📺 Полный экран</button>
+        <button class="btn" id="btnOpenEggs">🥚 Пасхалки</button>
+        <button class="btn btn-burgundy" id="btnOpenRemote">📱 Пульт / Ссылка</button>
+        <button class="btn" id="btnSoundToggle">🔊 Звук: ВКЛ</button>
       </div>
     </header>
 
-    <section class="glass-card">
-      <div class="scoreboard-head">
-        <div>
-          <h2>🏆 Табло команд</h2>
-          <p>Нажмите прямо на название команды, чтобы переименовать её</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-glass" style="padding:8px 14px; font-size:13px;" onclick="addTeam()">+ Команда</button>
-          <button class="btn btn-glass" style="padding:8px 14px; font-size:13px; color:#fecdd3;" onclick="resetScores()">Сброс очков</button>
-        </div>
+    <div class="ticker-wrap">
+      <div class="ticker">
+        ✨ С наступающим Новым 2027 годом, 7 класс! 🍊 Вкусного чаепития, крутых побед и море улыбок! 🎁 Выбирайте конкурс, крутите колесо и зарабатывайте баллы! 🎄 Секретные пасхалки спрятаны в кнопке «🥚 Пасхалки»! ✨
       </div>
-      <div id="teams-grid" class="teams-grid"></div>
-    </section>
+    </div>
 
-    <section class="glass-card" style="padding:18px;">
-      <div class="tabs-title">🎮 20 новогодних конкурсов</div>
-      <nav id="tabs-grid" class="tabs-grid"></nav>
-    </section>
+    <!-- 3 колонки на всю ширину 55" доски -->
+    <div class="grid-main">
+      <!-- Левая колонка: Колесо + Таймер + Звуки -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <section class="panel">
+          <h2 class="panel-title">
+            <span>🎡 Колесо удачи</span>
+            <button class="btn btn-gold btn-sm" id="btnSpinWheel">Крутить!</button>
+          </h2>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="340" height="340"></canvas>
+            <div id="wheelResult" class="muted" style="text-align:center; font-size:15px;">Нажми «Крутить!», чтобы выбрать конкурс</div>
+          </div>
+        </section>
 
-    <main class="glass-card panel-area">
-      <div id="game-view">
-        <div class="panel-head">
-          <h2 id="game-title">🎡 Колесо заданий</h2>
-          <span id="game-counter" class="counter-pill">Игра 1 / 20</span>
-        </div>
-        <p id="game-desc" class="panel-desc"></p>
-        <div id="wheel-stage" class="stage-box hidden">
-          <div class="wheel-layout">
-            <div class="wheel-wrap">
-              <div class="wheel-pointer"></div>
-              <canvas id="wheel-canvas" width="380" height="380"></canvas>
+        <section class="panel">
+          <h2 class="panel-title">
+            <span>⏱ Таймер раунда</span>
+            <span class="muted">Для 7 класса</span>
+          </h2>
+          <div class="timer-display" id="timerDisplay">00:30</div>
+          <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-sm" data-t="15">15с</button>
+            <button class="btn btn-sm" data-t="30">30с</button>
+            <button class="btn btn-sm" data-t="60">60с</button>
+          </div>
+          <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-emerald" id="btnTimerStart">▶ Старт</button>
+            <button class="btn btn-sm" id="btnTimerPause">⏸ Пауза</button>
+            <button class="btn btn-sm btn-burgundy" id="btnTimerReset">↺ Сброс</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Центральная колонка: Активное задание на весь экран -->
+      <section class="panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="turn-banner" id="turnBanner">
+            <span id="turnBannerText">🎯 Сейчас ход: —</span>
+            <span class="badge" id="turnBannerPts">+1 балл</span>
+          </div>
+
+          <div class="task-meta">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span class="badge" id="taskContestBadge">1. 🎡 Колесо</span>
+              <span class="badge" id="taskCounter">Задание 1 / 100</span>
             </div>
-            <div style="display:flex; flex-direction:column; gap:14px; align-items:center;">
-              <div id="wheel-result" class="big-text" style="font-size:clamp(18px, 2.5vw, 24px);">Нажми «Крутить колесо!»</div>
-              <button id="spin-btn" class="btn btn-gold" style="font-size:16px; padding:14px 28px;" onclick="spinWheel()">🎯 Крутить колесо!</button>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <button class="btn btn-sm" id="btnAutoNextToggle">⏩ Автопереход: ВКЛ</button>
+              <button class="btn btn-sm btn-gold" id="btnMarkDone">+ Балл за задание</button>
             </div>
           </div>
-        </div>
-        <div id="card-stage" class="stage-box">
-          <span id="card-emoji" class="emoji-hero hidden"></span>
-          <div id="card-main" class="big-text"></div>
-          <div id="card-extra"></div>
-          <div id="card-answer" class="answer-box"></div>
-        </div>
-        <div id="game-controls" class="btn-row">
-          <button id="btn-prev" class="btn btn-glass" onclick="prevItem()">← Предыдущее</button>
-          <button id="btn-blur" class="btn btn-glass hidden" onclick="toggleCardBlur()">👁 Скрыть / Показать</button>
-          <button id="btn-reveal" class="btn btn-emerald hidden" onclick="revealAnswer()">👁 Показать ответ</button>
-          <button id="btn-next" class="btn btn-gold" onclick="nextItem()">Дальше →</button>
-        </div>
-      </div>
 
-      <div id="winners-view" class="hidden">
-        <div style="text-align:center; margin-bottom:20px;">
-          <div style="font-size:44px; margin-bottom:4px;">🏆🎉</div>
-          <h2 style="font-size:clamp(24px, 3.6vw, 34px); font-weight:900; color:var(--gold-light);">Кто выиграл</h2>
-          <p style="color:var(--muted); margin-top:4px;">Итоговая таблица результатов новогоднего чаепития 7 класса</p>
+          <div class="task-box">
+            <p class="task-q" id="taskQuestion">Загрузка задания...</p>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="feedback" id="taskFeedback"></div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table class="winners-table">
-            <thead>
-              <tr>
-                <th>Место</th>
-                <th>Команда</th>
-                <th style="text-align:center;">Очки</th>
-                <th style="text-align:right;">Статус</th>
-              </tr>
-            </thead>
-            <tbody id="winners-tbody"></tbody>
-          </table>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-gold" onclick="launchConfetti(180); playFanfare();">🎆 Ещё салют!</button>
-          <button class="btn btn-glass" onclick="showGame(currentGameIdx)">← К конкурсам</button>
-        </div>
-      </div>
-    </main>
 
-    <footer>С наступающим Новым 2027 годом, 7 класс! ✨ Пятница, 25 декабря 2026</footer>
+        <div>
+          <div class="task-nav" style="margin-bottom:14px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn" id="btnPrevTask">⬅ Назад</button>
+              <button class="btn btn-emerald" id="btnNextTask">Дальше ➡</button>
+              <button class="btn btn-gold" id="btnRandTask">🎲 Случайное</button>
+            </div>
+            <div class="muted" style="font-size:15px;">Нажми на ответ — проверка мгновенная!</div>
+          </div>
+
+          <!-- Компактная звуковая панель -->
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:10px; border-top:1px solid rgba(255,255,255,0.12);">
+            <span class="muted" style="font-weight:700;">🎚 Звуки ведущего:</span>
+            <button class="btn btn-sm btn-gold" id="sfxFanfare">🎺 Фанфары</button>
+            <button class="btn btn-sm btn-emerald" id="sfxDrum">🥁 Дробь</button>
+            <button class="btn btn-sm btn-burgundy" id="sfxBuzzer">🚨 Мимо</button>
+            <button class="btn btn-sm" id="sfxApplause">👏 Салют + овации</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Правая колонка: Табло команд -->
+      <section class="panel" style="display:flex; flex-direction:column;">
+        <h2 class="panel-title">
+          <span>🏆 Табло команд</span>
+          <button class="btn btn-gold btn-sm" id="btnAutoScoreSide">⚡ Авто</button>
+        </h2>
+        <div class="team-add">
+          <input class="input" id="newTeamInput" placeholder="Новая команда..." maxlength="24" />
+          <button class="btn btn-emerald btn-sm" id="btnAddTeam">+</button>
+        </div>
+        <div class="team-list" id="teamList" style="flex:1;"></div>
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <button class="btn btn-gold" style="flex:1; justify-content:center;" id="btnWinners">👑 Победители</button>
+          <button class="btn btn-sm" id="btnResetScores">♻ Сброс</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Сетка всех 26 конкурсов снизу -->
+    <section class="panel" style="margin-top: 14px;">
+      <h2 class="panel-title">
+        <span>🎮 Все 26 конкурсов (в каждом по 100 заданий)</span>
+        <span class="muted" id="activeContestLabel">Выбран: 1. Колесо</span>
+      </h2>
+      <div class="contests-grid" id="contestsGrid"></div>
+    </section>
+  </div>
+
+  <!-- Нижний док -->
+  <div id="dock">
+    <button class="btn btn-sm btn-gold" id="dockConfetti">🎉 Хлопушка</button>
+    <button class="btn btn-sm btn-emerald" id="dockSpin">🎡 Колесо</button>
+    <button class="btn btn-sm" id="dockNext">➡ Дальше</button>
+    <button class="btn btn-sm" id="dockWinners">👑 Победитель</button>
+    <button class="btn btn-sm btn-burgundy" id="dockLink">🔗 Ссылка</button>
+  </div>
+
+  <!-- Режим пульта (?remote=) -->
+  <div id="remoteView" class="wrap hidden">
+    <div class="panel" style="max-width:480px; margin:20px auto; text-align:center;">
+      <h2 style="color:var(--gold2); margin-top:0;">📱 Локальный пульт / Ссылка</h2>
+      <p class="muted">Работает локально без PeerJS. Для возврата на доску нажми <b>Ctrl + Alt + H</b>.</p>
+      <div style="display:flex; gap:8px; margin:14px 0;">
+        <input class="input" id="remoteUrlInput" placeholder="https://example.com" />
+        <button class="btn btn-gold" id="btnRemoteOpenUrl">Открыть</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn btn-emerald" id="rConfetti">🎉 Хлопушка</button>
+        <button class="btn btn-gold" id="rNext">➡ Дальше</button>
+        <button class="btn" id="rPrev">⬅ Назад</button>
+        <button class="btn btn-burgundy" id="rHost">🖥 На доску</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Авто-баллы -->
+  <div class="modal-bg" id="modalAutoScore">
+    <div class="modal">
+      <h2>⚡ Авто-баллы и очередь команд</h2>
+      <p class="muted">Выбери команды по порядку. За каждое выполненное/правильное задание балл автоматически начислится текущей команде.</p>
+      <div class="pill-row">
+        <button class="btn btn-sm" id="autoToggleBtn">Режим: ВЫКЛ</button>
+        <button class="btn btn-sm btn-emerald" id="pts1Btn">+1</button>
+        <button class="btn btn-sm" id="pts5Btn">+5</button>
+        <button class="btn btn-sm" id="pts10Btn">+10</button>
+      </div>
+      <h3 style="font-size:15px; margin:8px 0;">Добавить команду в очередь:</h3>
+      <div class="pill-row" id="autoTeamButtons"></div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button class="btn btn-sm btn-gold" id="btnAutoAllOrder">Все по порядку</button>
+        <button class="btn btn-sm" id="btnAutoClearQueue">Очистить очередь</button>
+      </div>
+      <h3 style="font-size:15px; margin:8px 0;">Текущая последовательность:</h3>
+      <div id="autoQueueList"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button class="btn btn-emerald" data-close="modalAutoScore">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Пасхалки -->
+  <div class="modal-bg" id="modalEggs">
+    <div class="modal">
+      <h2>🥚 Секретные пасхалки</h2>
+      <p class="muted">Введи секретный пароль, чтобы открыть бонус и салют:</p>
+      <div style="display:flex; gap:8px; margin:12px 0;">
+        <input class="input" id="eggInput" placeholder="Введи пароль..." />
+        <button class="btn btn-gold" id="btnCheckEgg">Проверить</button>
+      </div>
+      <div id="eggResult" class="feedback"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button class="btn" data-close="modalEggs">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Пульт / Ссылка -->
+  <div class="modal-bg" id="modalRemote">
+    <div class="modal">
+      <h2>📱 Пульт / Открыть ссылку на доске</h2>
+      <p class="muted">PeerJS отключён (без ошибок сервера). Открывай нужные ссылки прямо в новой вкладке на ПК.</p>
+      <div style="display:flex; gap:8px; margin:12px 0;">
+        <input class="input" id="boardUrlInput" placeholder="https://..." />
+        <button class="btn btn-gold" id="btnOpenBoardUrl">Открыть</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-emerald" id="btnCopyHostUrl">📋 Копировать ссылку хоста</button>
+        <button class="btn" id="btnOpenLocalRemote">📱 Открыть локальный пульт</button>
+      </div>
+      <div class="muted" id="copyStatus" style="margin-top:8px;"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button class="btn" data-close="modalRemote">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Победители -->
+  <div class="modal-bg" id="modalWinners">
+    <div class="modal">
+      <h2>👑 Таблица победителей</h2>
+      <div id="winnersList"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button class="btn btn-gold" data-close="modalWinners">Закрыть</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    function safeRun(fn) {
-      try { fn(); } catch (e) { console.warn('SafeRun:', e); }
+  (function () {
+    "use strict";
+
+    // Гирлянда
+    var garland = document.getElementById("garland");
+    for (var gi = 0; gi < 36; gi++) {
+      var b = document.createElement("div");
+      b.className = "bulb";
+      garland.appendChild(b);
     }
 
-    /* Гирлянда, снег и конфетти */
-    function initGarland() {
-      const g = document.getElementById('garland');
-      if (!g) return;
-      const n = Math.max(12, Math.floor(window.innerWidth / 48));
-      g.innerHTML = Array.from({ length: n }, () => '<div class="bulb"></div>').join('');
-    }
-    const snowCanvas = document.getElementById('snow-canvas');
-    const sCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
-    const confCanvas = document.getElementById('confetti-canvas');
-    const cCtx = confCanvas ? confCanvas.getContext('2d') : null;
-    let snowflakes = [], confetti = [];
+    // Горячая клавиша Ctrl + Alt + H
+    window.addEventListener("keydown", function (e) {
+      if (e.ctrlKey && e.altKey && e.code === "KeyH") {
+        e.preventDefault();
+        var url = new URL(location.href);
+        url.searchParams.delete("remote");
+        location.href = url.toString();
+      }
+    });
 
-    function resizeCanvases() {
-      safeRun(() => {
-        if (snowCanvas) { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
-        if (confCanvas) { confCanvas.width = window.innerWidth; confCanvas.height = window.innerHeight; }
-        snowflakes = Array.from({ length: Math.min(75, Math.floor(window.innerWidth / 16)) }, () => ({
-          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
-          r: Math.random() * 2.8 + 1.1, vy: Math.random() * 0.8 + 0.3, vx: (Math.random() - 0.5) * 0.35,
-          op: Math.random() * 0.55 + 0.25, gold: Math.random() > 0.72
-        }));
-        initGarland();
-      });
+    function loadJSON(key, fallback) {
+      try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
     }
-    function launchConfetti(count) {
-      safeRun(() => {
-        const n = count || 120;
-        const colors = ['#f5b72f', '#ffe08a', '#ff5c77', '#34d399', '#60a5fa', '#ffffff', '#e11d48'];
-        const w = window.innerWidth, h = window.innerHeight;
-        for (let i = 0; i < n; i++) {
-          const angle = Math.random() * Math.PI * 2, speed = Math.random() * 11 + 4;
-          confetti.push({
-            x: w * (0.25 + Math.random() * 0.5), y: h * 0.26,
-            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 5,
-            size: Math.random() * 8 + 5, color: colors[Math.floor(Math.random() * colors.length)],
-            rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 1
-          });
-        }
-      });
-    }
-    function animateBg() {
-      safeRun(() => {
-        if (sCtx && snowCanvas) {
-          sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-          for (const s of snowflakes) {
-            sCtx.beginPath(); sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            sCtx.fillStyle = s.gold ? `rgba(255, 224, 138, ${s.op})` : `rgba(255, 250, 240, ${s.op})`;
-            sCtx.fill(); s.y += s.vy; s.x += s.vx + Math.sin(s.y * 0.012) * 0.16;
-            if (s.y > snowCanvas.height + 6) { s.y = -6; s.x = Math.random() * snowCanvas.width; }
-          }
-        }
-        if (cCtx && confCanvas) {
-          cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
-          confetti = confetti.filter(p => p.life > 0.02);
-          for (const p of confetti) {
-            p.x += p.vx; p.y += p.vy; p.vy += 0.27; p.vx *= 0.99; p.rot += p.vrot; p.life -= 0.009;
-            cCtx.save(); cCtx.globalAlpha = p.life; cCtx.translate(p.x, p.y); cCtx.rotate((p.rot * Math.PI) / 180);
-            cCtx.fillStyle = p.color; cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65); cCtx.restore();
-          }
-        }
-      });
-      requestAnimationFrame(animateBg);
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
-    /* Звук и уведомления */
-    let soundOn = true, audioCtx = null, toastTimer = null;
-    function getAC() {
-      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-    function toggleSound() {
-      soundOn = !soundOn;
-      document.getElementById('sound-icon').textContent = soundOn ? '🔊' : '🔇';
-      document.getElementById('sound-text').textContent = soundOn ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ';
-      if (soundOn) playClick();
-    }
-    function playTone(freq, dur, type, vol) {
-      safeRun(() => {
-        if (!soundOn) return;
-        const ac = getAC(); if (!ac) return;
-        const o = ac.createOscillator(), g = ac.createGain();
-        o.type = type || 'triangle'; o.frequency.setValueAtTime(freq, ac.currentTime);
-        g.gain.setValueAtTime(vol || 0.09, ac.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (dur || 0.12));
-        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (dur || 0.12));
-      });
-    }
-    function playClick() { playTone(640, 0.06, 'triangle', 0.06); }
-    function playTick() { playTone(920, 0.04, 'square', 0.03); }
-    function playSuccess() { playTone(523.25, 0.11); setTimeout(() => playTone(659.25, 0.11), 85); setTimeout(() => playTone(783.99, 0.2), 170); }
-    function playWrong() { playTone(230, 0.16, 'sawtooth', 0.06); setTimeout(() => playTone(180, 0.2, 'sawtooth', 0.06), 120); }
-    function playFanfare() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.26, 'triangle', 0.11), i * 100)); }
-    function showToast(msg) {
-      safeRun(() => {
-        const t = document.getElementById('toast');
-        t.textContent = msg; t.classList.add('show');
-        clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
-      });
-    }
-
-    /* Табло команд */
-    const STORAGE_KEY = 'tea7_premium_teams_7A25';
-    let teams = loadTeams();
-    const extraEmojis = ['🎄', '⭐', '🎁', '🎅', '🔔', '🍪', '🐧'];
-    function loadTeams() {
-      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length) return p; } } catch (_) {}
-      return [
-        { id: 1, name: 'Мандариновый бум', emoji: '🍊', score: 0 },
-        { id: 2, name: 'Чайные эльфы', emoji: '☕', score: 0 },
-        { id: 3, name: 'Хлопушки 7А', emoji: '🧨', score: 0 }
-      ];
-    }
-    function saveTeams() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(teams)); } catch (_) {} }
-    function renderTeams() {
-      safeRun(() => {
-        const grid = document.getElementById('teams-grid');
-        const max = Math.max(...teams.map(t => t.score)), hasLeader = max > 0;
-        if (grid) {
-          grid.innerHTML = teams.map((t, i) => {
-            const isLeader = hasLeader && t.score === max;
-            return `<div class="team-card ${isLeader ? 'leader' : ''}">
-              ${isLeader ? '<span class="leader-tag">👑 ЛИДЕР</span>' : ''}
-              <div class="team-top">
-                <span style="font-size:20px;">${t.emoji}</span>
-                <div class="team-name" contenteditable="true" onblur="renameTeam(${i}, this.textContent)">${t.name}</div>
-                <div class="team-score">${t.score}</div>
-              </div>
-              <div class="team-controls">
-                <button class="btn btn-glass" style="color:#fecdd3;" onclick="changeScore(${i}, -1)">-1</button>
-                <button class="btn btn-glass" style="color:#a7f3d0;" onclick="changeScore(${i}, 1)">+1</button>
-                <button class="btn btn-gold" onclick="changeScore(${i}, 3)">+3</button>
-              </div>
-            </div>`;
-          }).join('');
-        }
-        renderRemoteTeams();
-      });
-    }
-    function renameTeam(i, val) { if (teams[i]) { teams[i].name = val.trim() || `Команда ${i + 1}`; saveTeams(); syncState(); } }
-    function changeScore(i, d) {
-      if (!teams[i]) return;
-      teams[i].score = Math.max(0, teams[i].score + d);
-      if (d > 0) playSuccess(); else playClick();
-      saveTeams(); renderTeams(); syncState();
-    }
-    function addTeam() {
-      playClick();
-      teams.push({ id: Date.now(), name: `Команда ${teams.length + 1}`, emoji: extraEmojis[teams.length % extraEmojis.length], score: 0 });
-      saveTeams(); renderTeams(); syncState(); showToast('➕ Новая команда добавлена!');
-    }
-    function resetScores() { playClick(); teams.forEach(t => t.score = 0); saveTeams(); renderTeams(); syncState(); showToast('↻ Счёт команд сброшен'); }
-    function openWinnersTable(fromRemote) {
-      safeRun(() => {
-        document.getElementById('game-view').classList.add('hidden');
-        document.getElementById('winners-view').classList.remove('hidden');
-        const sorted = [...teams].sort((a, b) => b.score - a.score), medals = ['🥇', '🥈', '🥉'];
-        document.getElementById('winners-tbody').innerHTML = sorted.map((t, idx) => {
-          const rank = idx + 1, medal = rank <= 3 ? medals[idx] : `#${rank}`;
-          const st = rank === 1 ? 'Победитель' : rank <= 3 ? 'Призёр' : 'Участник';
-          const cls = rank === 1 ? 'status-win' : rank <= 3 ? 'status-prize' : 'status-part';
-          return `<tr class="${rank === 1 ? 'first-place' : ''}">
-            <td style="font-size:20px; color:var(--gold-light);">${medal}</td>
-            <td style="font-size:16px;">${t.emoji} ${t.name}</td>
-            <td style="text-align:center; font-size:22px; color:var(--gold);">${t.score}</td>
-            <td style="text-align:right;"><span class="status-pill ${cls}">${st}</span></td>
-          </tr>`;
-        }).join('');
-        launchConfetti(170); playFanfare();
-        if (!fromRemote && bc) bc.postMessage({ type: 'winners' });
-      });
-    }
-
-    /* Колесо и 20 конкурсов */
-    const wheelItems = [
-      { label: 'Оперный певец', full: 'Спой строчку новогодней песни голосом оперного певца!', color: '#8a1c33' },
-      { label: '+3 балла!', full: '🏆 БОНУС! Добавьте своей команде +3 балла прямо сейчас!', color: '#047857' },
-      { label: 'Банка огурцов', full: 'Покажи без слов, как открываешь очень тугую банку!', color: '#c48814' },
-      { label: 'Комплимент', full: 'Скажи весёлый комплимент соседней команде!', color: '#0f5132' },
-      { label: 'Пингвин', full: 'Пройдись от доски до парты как очень важный пингвин!', color: '#be123c' },
-      { label: '5 слов на «С»', full: 'За 7 секунд назови 5 новогодних слов на букву «С»!', color: '#b45309' },
-      { label: 'Тост 7 классу', full: 'Придумай самое смешное пожелание всему 7 классу на 2027 год!', color: '#701a2e' },
-      { label: 'Двойные баллы', full: '✨ В следующем конкурсе ваша команда получает x2 баллов!', color: '#065f46' }
+    var CONTESTS = [
+      { id: 1, name: "1. 🎡 Колесо", short: "Колесо", color: "#1f8a65" },
+      { id: 2, name: "2. 🎭 Крокодил", short: "Крокодил", color: "#8f1d3b" },
+      { id: 3, name: "3. 🧠 Викторина", short: "Викторина", color: "#226d54" },
+      { id: 4, name: "4. 🪪 Кто я?", short: "Кто я?", color: "#a42748" },
+      { id: 5, name: "5. 🔎 Правда/Фейк", short: "Правда/Фейк", color: "#1b7a5a" },
+      { id: 6, name: "6. 🎲 Пары", short: "Пары", color: "#7a1a35" },
+      { id: 7, name: "7. 🥠 Печенье 2027", short: "Печенье", color: "#b88a28" },
+      { id: 8, name: "8. 🎵 Эмодзи-хит", short: "Эмодзи-хит", color: "#1e6e58" },
+      { id: 9, name: "9. 🚫 Табу", short: "Табу", color: "#9c2042" },
+      { id: 10, name: "10. 🫖 Блиц-аукцион", short: "Блиц", color: "#23805e" },
+      { id: 11, name: "11. 🔤 Анаграммы", short: "Анаграммы", color: "#7e1d36" },
+      { id: 12, name: "12. ⚖️ Это или то?", short: "Это или то?", color: "#c4942e" },
+      { id: 13, name: "13. 👅 Скороговорки", short: "Скороговорки", color: "#1c6e51" },
+      { id: 14, name: "14. ✏️ Вслепую", short: "Вслепую", color: "#9a2341" },
+      { id: 15, name: "15. 🕵️ 3 подсказки", short: "3 подсказки", color: "#208460" },
+      { id: 16, name: "16. 🎁 Что в подарке?", short: "Подарок", color: "#801b37" },
+      { id: 17, name: "17. 🤪 Эмоция", short: "Эмоция", color: "#b58524" },
+      { id: 18, name: "18. 📖 История", short: "История", color: "#1a694e" },
+      { id: 19, name: "19. ✋ 5-е лишнее", short: "5-е лишнее", color: "#a12445" },
+      { id: 20, name: "20. 🎟 Фанты", short: "Фанты", color: "#258763" },
+      { id: 21, name: "21. 🔐 Новогодний шифр", short: "Шифр", color: "#7d1c38" },
+      { id: 22, name: "22. 🔊 Угадай по звуку", short: "Звук", color: "#c2922a" },
+      { id: 23, name: "23. ⛓ Цепочка слов", short: "Цепочка", color: "#1d7355" },
+      { id: 24, name: "24. ⚡ Быстрый счёт", short: "Счёт", color: "#94213f" },
+      { id: 25, name: "25. 🍊 Мандариновый блеф", short: "Блеф", color: "#217f5e" },
+      { id: 26, name: "26. 🧩 Новогодний кроссворд", short: "Кроссворд", color: "#881e3a" }
     ];
-    let wheelAngle = 0, isSpinning = false;
-    function drawWheel() {
-      const c = document.getElementById('wheel-canvas'); if (!c) return;
-      const ctx = c.getContext('2d'), cx = c.width / 2, cy = c.height / 2, r = c.width / 2 - 4, slice = (Math.PI * 2) / wheelItems.length;
-      ctx.clearRect(0, 0, c.width, c.height);
-      wheelItems.forEach((it, i) => {
-        const a0 = wheelAngle + i * slice;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a0 + slice); ctx.closePath();
-        ctx.fillStyle = it.color; ctx.fill(); ctx.strokeStyle = '#ffe08a'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(a0 + slice / 2);
-        ctx.textAlign = 'right'; ctx.fillStyle = '#fff9ef'; ctx.font = 'bold 14px system-ui, sans-serif';
-        ctx.fillText(it.label, r - 16, 5); ctx.restore();
+
+    var WINTER_WORDS = [
+      "Ёлка", "Снеговик", "Мандарин", "Оливье", "Хлопушка", "Гирлянда", "Снежинка",
+      "Дед Мороз", "Снегурочка", "Подарок", "Салют", "Мишура", "Санки", "Коньки",
+      "Варежки", "Шарф", "Каток", "Куранты", "Свеча", "Шишка", "Сосулька", "Метель",
+      "Сугроб", "Шапка", "Камин", "Печенье", "Какао", "Чай", "Пирог", "Бенгальский огонь"
+    ];
+    var ODD_GROUPS = [
+      { ok: "Арбуз", pool: ["Ёлка", "Снеговик", "Мандарин", "Хлопушка"] },
+      { ok: "Ласты", pool: ["Варежки", "Шарф", "Шапка", "Валенки"] },
+      { ok: "Пальма", pool: ["Сосна", "Ель", "Пихта", "Кедр"] },
+      { ok: "Велосипед", pool: ["Санки", "Лыжи", "Коньки", "Сноуборд"] },
+      { ok: "Огурец", pool: ["Конфета", "Шоколад", "Зефир", "Печенье"] },
+      { ok: "Сковорода", pool: ["Гирлянда", "Мишура", "Шарик", "Звезда"] },
+      { ok: "Жираф", pool: ["Олень", "Снегирь", "Белый медведь", "Пингвин"] },
+      { ok: "Пляж", pool: ["Каток", "Сугроб", "Горка", "Зимний лес"] },
+      { ok: "Крокодил", pool: ["Снегурочка", "Дед Мороз", "Снеговик", "Эльф"] },
+      { ok: "Молоток", pool: ["Чай", "Какао", "Морс", "Компот"] }
+    ];
+    var QUIZ_BANK = [
+      { q: "В каком месяце отмечают Новый год в России?", a: ["Январь", "Декабрь", "Февраль", "Ноябрь"], c: 0 },
+      { q: "Какой фрукт считается главным символом зимних праздников?", a: ["Мандарин", "Персик", "Киви", "Слива"], c: 0 },
+      { q: "Какой салат чаще всего стоит на новогоднем столе?", a: ["Оливье", "Цезарь", "Греческий", "Винегрет"], c: 0 },
+      { q: "Кто помогает Деду Морозу раздавать подарки?", a: ["Снегурочка", "Золушка", "Русалочка", "Красная Шапочка"], c: 0 },
+      { q: "Что вешают на вершину ёлки?", a: ["Звезду", "Тарелку", "Ложку", "Тетрадь"], c: 0 },
+      { q: "Сколько ударов бьют куранты в полночь?", a: ["12", "10", "7", "24"], c: 0 },
+      { q: "Какой транспорт у Деда Мороза?", a: ["Сани", "Скутер", "Трамвай", "Катер"], c: 0 },
+      { q: "Что обычно лепят из снега во дворе?", a: ["Снеговика", "Котлету", "Табурет", "Кувшин"], c: 0 },
+      { q: "Какого цвета иголки у новогодней ели?", a: ["Зелёные", "Синие", "Фиолетовые", "Чёрные"], c: 0 },
+      { q: "Что зажигают в руках для красивых искр?", a: ["Бенгальский огонь", "Карандаш", "Фонарик", "Зубную щётку"], c: 0 }
+    ];
+
+    function shuffle(arr, seed) {
+      var res = arr.slice();
+      for (var i = res.length - 1; i > 0; i--) {
+        var j = Math.abs((seed * (i + 7) * 31) % (i + 1));
+        var tmp = res[i]; res[i] = res[j]; res[j] = tmp;
+      }
+      return res;
+    }
+    function scrambleWord(word) {
+      var chars = word.replace(/\s+/g, "").toUpperCase().split("");
+      if (chars.length < 3) return chars.join("");
+      return chars.slice(1).concat(chars[0]).reverse().join(" ");
+    }
+
+    function buildTask(contestId, idx) {
+      var n = idx + 1;
+      var w1 = WINTER_WORDS[idx % WINTER_WORDS.length];
+      var w2 = WINTER_WORDS[(idx + 3) % WINTER_WORDS.length];
+      var w3 = WINTER_WORDS[(idx + 7) % WINTER_WORDS.length];
+      var w4 = WINTER_WORDS[(idx + 11) % WINTER_WORDS.length];
+
+      if (contestId === 19) {
+        var g = ODD_GROUPS[idx % ODD_GROUPS.length];
+        var opts19 = shuffle([g.ok, g.pool[0], g.pool[1], g.pool[2]], n + contestId);
+        return { q: "Какое слово здесь лишнее? (Раунд " + n + ")", options: opts19, correct: opts19.indexOf(g.ok) };
+      }
+      if (contestId === 3) {
+        var qb = QUIZ_BANK[idx % QUIZ_BANK.length];
+        var ct = qb.a[qb.c];
+        var opts3 = shuffle(qb.a, n + 13);
+        return { q: qb.q + " (№" + n + ")", options: opts3, correct: opts3.indexOf(ct) };
+      }
+      if (contestId === 5) {
+        var isTrue = n % 2 === 0;
+        return {
+          q: isTrue ? "Правда или фейк: «Снежинки обычно имеют 6 лучей» (№" + n + ")" : "Правда или фейк: «Мандарины растут на ёлках» (№" + n + ")",
+          options: ["Правда", "Фейк", "Только летом", "Не знаю"],
+          correct: isTrue ? 0 : 1
+        };
+      }
+      if (contestId === 11) {
+        var opts11 = shuffle([w1, w2, w3, w4], n + 29);
+        return { q: "Расшифруй анаграмму: «" + scrambleWord(w1) + "»", options: opts11, correct: opts11.indexOf(w1) };
+      }
+      if (contestId === 24) {
+        var a = 5 + (n % 25), b = 3 + ((n * 2) % 19), ans = a + b;
+        var opts24 = shuffle([String(ans), String(ans + 2), String(ans - 1), String(ans + 5)], n + 7);
+        return { q: "Сколько будет: " + a + " + " + b + " ?", options: opts24, correct: opts24.indexOf(String(ans)) };
+      }
+      if (contestId === 21) {
+        var code = w1.split("").map(function (ch) { return ch === " " ? "/" : "*"; }).join("");
+        var opts21 = shuffle([w1, w2, w3, w4], n + 41);
+        return { q: "Угадай слово (" + code + "), подсказка: «" + w1[0].toUpperCase() + "..." + w1[w1.length - 1].toUpperCase() + "»", options: opts21, correct: opts21.indexOf(w1) };
+      }
+      var prefix = CONTESTS[contestId - 1].short;
+      return {
+        q: prefix + " • Задание №" + n + ": слово «" + w1 + "»",
+        options: ["Выполнено: «" + w1 + "»", "Вариант: «" + w2 + "»", "Вариант: «" + w3 + "»", "Вариант: «" + w4 + "»"],
+        correct: 0
+      };
+    }
+
+    var state = {
+      contestId: 1,
+      taskIdx: 0,
+      autoNext: true,
+      soundOn: true,
+      answered: false,
+      teams: loadJSON("tea7_teams", [
+        { id: "t1", name: "Мандаринки", score: 0 },
+        { id: "t2", name: "Снеговики", score: 0 },
+        { id: "t3", name: "Оливьешки", score: 0 }
+      ]),
+      autoScore: loadJSON("tea7_autoscore", { enabled: false, points: 1, queue: [], pointer: 0 }),
+      eggsFound: loadJSON("tea7_eggs", [])
+    };
+
+    var autoNextTimer = null;
+    var wheelAngle = 0;
+    var wheelSpinning = false;
+
+    // Звук
+    var audioCtx = null;
+    function beep(freq, dur, type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        setTimeout(function () { osc.stop(); }, dur || 120);
+      } catch (e) {}
+    }
+
+    // Снег
+    var snowCanvas = document.getElementById("snow");
+    var sCtx = snowCanvas.getContext("2d");
+    var flakes = [];
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = [];
+      for (var i = 0; i < 65; i++) {
+        flakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: 1.5 + Math.random() * 3.5,
+          v: 0.6 + Math.random() * 1.4,
+          d: (Math.random() - 0.5) * 0.7
+        });
+      }
+    }
+    initSnow();
+    function loopSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      sCtx.fillStyle = "rgba(255,255,255,0.68)";
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v;
+        f.x += f.d;
+        if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      requestAnimationFrame(loopSnow);
+    }
+    loopSnow();
+
+    // Конфетти
+    var confettiCanvas = document.getElementById("confetti");
+    var cCtx = confettiCanvas.getContext("2d");
+    var particles = [];
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function fireConfetti(count) {
+      var colors = ["#f2c75c", "#2ac48d", "#c42b52", "#ffffff", "#ffd97d"];
+      for (var i = 0; i < (count || 60); i++) {
+        particles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 40,
+          vx: (Math.random() - 0.5) * 6,
+          vy: 2.5 + Math.random() * 4.5,
+          r: 4 + Math.random() * 6,
+          color: colors[i % colors.length],
+          life: 110 + Math.random() * 60
+        });
+      }
+    }
+    function loopConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.life -= 1;
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+        if (p.life <= 0 || p.y > confettiCanvas.height + 20) particles.splice(i, 1);
+      }
+      requestAnimationFrame(loopConfetti);
+    }
+    loopConfetti();
+
+    function persist() {
+      saveJSON("tea7_teams", state.teams);
+      saveJSON("tea7_autoscore", state.autoScore);
+      saveJSON("tea7_eggs", state.eggsFound);
+    }
+
+    // Режим ?remote=
+    var params = new URLSearchParams(location.search);
+    if (params.has("remote")) {
+      document.getElementById("appRoot").classList.add("hidden");
+      document.getElementById("dock").classList.add("hidden");
+      document.getElementById("remoteView").classList.remove("hidden");
+    }
+
+    // Таймер
+    var timerSec = 30;
+    var timerDefault = 30;
+    var timerInterval = null;
+    function updateTimerUI() {
+      var m = Math.floor(timerSec / 60);
+      var s = timerSec % 60;
+      var el = document.getElementById("timerDisplay");
+      el.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      el.classList.toggle("danger", timerSec <= 5 && timerSec > 0);
+    }
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(function () {
+        if (timerSec > 0) {
+          timerSec--;
+          updateTimerUI();
+          if (timerSec <= 5 && timerSec > 0) beep(520, 80, "sine");
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          beep(220, 420, "sawtooth");
+        }
+      }, 1000);
+    }
+    function pauseTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+    document.querySelectorAll("[data-t]").forEach(function (btn) {
+      btn.onclick = function () {
+        pauseTimer();
+        timerDefault = parseInt(btn.getAttribute("data-t"), 10);
+        timerSec = timerDefault;
+        updateTimerUI();
+      };
+    });
+    document.getElementById("btnTimerStart").onclick = startTimer;
+    document.getElementById("btnTimerPause").onclick = pauseTimer;
+    document.getElementById("btnTimerReset").onclick = function () {
+      pauseTimer(); timerSec = timerDefault; updateTimerUI();
+    };
+
+    // Звуки ведущего
+    document.getElementById("sfxFanfare").onclick = function () {
+      beep(523, 140, "triangle");
+      setTimeout(function () { beep(659, 140, "triangle"); }, 140);
+      setTimeout(function () { beep(784, 280, "triangle"); }, 280);
+    };
+    document.getElementById("sfxDrum").onclick = function () {
+      for (var i = 0; i < 8; i++) {
+        (function (k) { setTimeout(function () { beep(120 + k * 8, 55, "square"); }, k * 75); })(i);
+      }
+    };
+    document.getElementById("sfxBuzzer").onclick = function () { beep(170, 320, "sawtooth"); };
+    document.getElementById("sfxApplause").onclick = function () {
+      fireConfetti(110);
+      beep(660, 120, "triangle");
+      setTimeout(function () { beep(880, 220, "triangle"); }, 120);
+    };
+
+    // Полный экран
+    document.getElementById("btnFullscreen").onclick = function () {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    };
+
+    function renderContests() {
+      var grid = document.getElementById("contestsGrid");
+      grid.innerHTML = "";
+      CONTESTS.forEach(function (c) {
+        var btn = document.createElement("button");
+        btn.className = "contest-btn" + (c.id === state.contestId ? " active" : "");
+        btn.textContent = c.name;
+        btn.onclick = function () {
+          state.contestId = c.id;
+          state.taskIdx = 0;
+          state.answered = false;
+          if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+          renderContests();
+          renderTask();
+        };
+        grid.appendChild(btn);
       });
-      ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fillStyle = '#f5b72f'; ctx.fill();
-      ctx.strokeStyle = '#fff9ef'; ctx.lineWidth = 4; ctx.stroke();
+      document.getElementById("activeContestLabel").textContent = "Выбран: " + CONTESTS[state.contestId - 1].name;
+    }
+
+    function renderTask() {
+      var c = CONTESTS[state.contestId - 1];
+      var t = buildTask(state.contestId, state.taskIdx);
+      state.answered = false;
+      document.getElementById("taskContestBadge").textContent = c.name;
+      document.getElementById("taskCounter").textContent = "Задание " + (state.taskIdx + 1) + " / 100";
+      document.getElementById("taskQuestion").textContent = t.q;
+      var fb = document.getElementById("taskFeedback");
+      fb.className = "feedback"; fb.textContent = "";
+      var grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      t.options.forEach(function (optText, i) {
+        var b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = optText;
+        b.onclick = function () { handleAnswer(i, t.correct, t.options[t.correct], b); };
+        grid.appendChild(b);
+      });
+      renderTurnBanner();
+    }
+
+    function advanceAutoScoreTeam() {
+      var as = state.autoScore;
+      if (!as.enabled || !as.queue.length) return null;
+      var teamId = as.queue[as.pointer % as.queue.length];
+      var team = state.teams.find(function (x) { return x.id === teamId; });
+      if (team) {
+        team.score += as.points;
+        as.pointer = (as.pointer + 1) % as.queue.length;
+        persist(); renderTeams(); renderTurnBanner();
+        return team;
+      }
+      return null;
+    }
+
+    function handleAnswer(chosen, correct, correctText, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+      document.querySelectorAll("#optionsGrid .opt-btn").forEach(function (btn, idx) {
+        btn.disabled = true;
+        if (idx === correct) btn.classList.add("correct");
+      });
+      var fb = document.getElementById("taskFeedback");
+      if (chosen === correct) {
+        fb.className = "feedback show ok";
+        var scoredTeam = advanceAutoScoreTeam();
+        fb.textContent = "✅ Правильно!" + (scoredTeam ? " (+" + state.autoScore.points + " для «" + scoredTeam.name + "»)" : "");
+        beep(660, 120, "triangle");
+        setTimeout(function () { beep(880, 160, "triangle"); }, 110);
+        fireConfetti(55);
+      } else {
+        clickedBtn.classList.add("wrong");
+        fb.className = "feedback show bad";
+        fb.textContent = "❌ Неправильно! Правильный ответ: " + correctText;
+        beep(220, 220, "sawtooth");
+      }
+      if (state.autoNext) {
+        if (autoNextTimer) clearTimeout(autoNextTimer);
+        autoNextTimer = setTimeout(nextTask, 1200);
+      }
+    }
+
+    function prevTask() {
+      if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+      state.taskIdx = (state.taskIdx - 1 + 100) % 100; renderTask();
+    }
+    function nextTask() {
+      if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+      state.taskIdx = (state.taskIdx + 1) % 100; renderTask();
+    }
+    function randTask() {
+      if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+      state.taskIdx = Math.floor(Math.random() * 100); renderTask();
+    }
+
+    function renderTurnBanner() {
+      var banner = document.getElementById("turnBanner");
+      var as = state.autoScore;
+      if (!as.enabled || !as.queue.length) { banner.classList.remove("show"); return; }
+      var team = state.teams.find(function (t) { return t.id === as.queue[as.pointer % as.queue.length]; });
+      if (!team) { banner.classList.remove("show"); return; }
+      document.getElementById("turnBannerText").textContent = "🎯 Сейчас ход: " + team.name;
+      document.getElementById("turnBannerPts").textContent = "+" + as.points + " балл";
+      banner.classList.add("show");
+    }
+
+    function renderTeams() {
+      var list = document.getElementById("teamList");
+      list.innerHTML = "";
+      var activeId = (state.autoScore.enabled && state.autoScore.queue.length)
+        ? state.autoScore.queue[state.autoScore.pointer % state.autoScore.queue.length] : null;
+      state.teams.forEach(function (team) {
+        var row = document.createElement("div");
+        row.className = "team-row" + (team.id === activeId ? " active-turn" : "");
+        row.innerHTML = "<div class='team-name'></div><div class='team-score'></div><div class='team-btns'></div>";
+        row.querySelector(".team-name").textContent = team.name;
+        row.querySelector(".team-score").textContent = team.score;
+        var btns = row.querySelector(".team-btns");
+        [-1, 1, 5, 10].forEach(function (d) {
+          var b = document.createElement("button");
+          b.className = "btn btn-sm";
+          b.textContent = d > 0 ? "+" + d : String(d);
+          b.onclick = function () { team.score = Math.max(0, team.score + d); persist(); renderTeams(); };
+          btns.appendChild(b);
+        });
+        var del = document.createElement("button");
+        del.className = "btn btn-sm btn-burgundy";
+        del.textContent = "✕";
+        del.onclick = function () {
+          state.teams = state.teams.filter(function (x) { return x.id !== team.id; });
+          state.autoScore.queue = state.autoScore.queue.filter(function (id) { return id !== team.id; });
+          persist(); renderTeams(); renderTurnBanner();
+        };
+        btns.appendChild(del);
+        list.appendChild(row);
+      });
+    }
+
+    // Колесо
+    var wCanvas = document.getElementById("wheelCanvas");
+    var wCtx = wCanvas.getContext("2d");
+    function drawWheel(angle) {
+      var cx = wCanvas.width / 2, cy = wCanvas.height / 2, r = cx - 8;
+      var slice = (Math.PI * 2) / CONTESTS.length;
+      wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+      CONTESTS.forEach(function (c, i) {
+        var start = angle + i * slice, end = start + slice;
+        wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, r, start, end); wCtx.closePath();
+        wCtx.fillStyle = c.color; wCtx.fill();
+        wCtx.strokeStyle = "rgba(255,255,255,0.28)"; wCtx.lineWidth = 1.5; wCtx.stroke();
+        wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(start + slice / 2);
+        wCtx.textAlign = "right"; wCtx.fillStyle = "#fff9ec"; wCtx.font = "bold 11px sans-serif";
+        wCtx.fillText(c.id + ". " + c.short, r - 10, 4); wCtx.restore();
+      });
+      wCtx.beginPath(); wCtx.arc(cx, cy, 18, 0, Math.PI * 2); wCtx.fillStyle = "#f2c75c"; wCtx.fill();
     }
     function spinWheel() {
-      if (isSpinning) return;
-      isSpinning = true;
-      const btn = document.getElementById('spin-btn'); if (btn) btn.disabled = true;
-      const start = wheelAngle, delta = Math.PI * 2 * (5 + Math.random() * 4), t0 = performance.now(), dur = 3400;
-      let lastIdx = -1;
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      var extra = Math.PI * 2 * (4 + Math.random() * 3), startAngle = wheelAngle, startTime = performance.now(), duration = 3200;
       function frame(now) {
-        const t = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - t, 3);
-        wheelAngle = start + delta * eased; drawWheel();
-        const slice = (Math.PI * 2) / wheelItems.length;
-        const pAngle = (Math.PI * 1.5 - wheelAngle % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-        const idx = Math.floor(pAngle / slice) % wheelItems.length;
-        if (idx !== lastIdx) { lastIdx = idx; playTick(); }
+        var t = Math.min(1, (now - startTime) / duration);
+        wheelAngle = startAngle + extra * (1 - Math.pow(1 - t, 3));
+        drawWheel(wheelAngle);
         if (t < 1) requestAnimationFrame(frame);
         else {
-          isSpinning = false; if (btn) btn.disabled = false;
-          document.getElementById('wheel-result').textContent = wheelItems[idx].full;
-          playSuccess(); launchConfetti(55);
+          wheelSpinning = false;
+          var slice = (Math.PI * 2) / CONTESTS.length;
+          var norm = ((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          var won = CONTESTS[Math.floor(norm / slice) % CONTESTS.length];
+          state.contestId = won.id; state.taskIdx = 0;
+          document.getElementById("wheelResult").textContent = "Выпало: " + won.name;
+          beep(780, 200, "triangle"); fireConfetti(70);
+          renderContests(); renderTask();
         }
       }
       requestAnimationFrame(frame);
     }
 
-    const GAMES = [
-      { id: 'wheel', tab: '1. 🎡 Колесо', title: '🎡 Колесо заданий', desc: 'Крутите настоящее колесо фортуны — выполняйте задания и ловите бонусы!', type: 'wheel', items: [] },
-      { id: 'croco', tab: '2. 🎭 Крокодил', title: '🎭 Крокодил', desc: 'Показывайте слово жестами и мимикой без звуков!', type: 'blur', items: ['Ёлка в гирляндах', 'Чистить мандарин', 'Дед Мороз в пробке', 'Горячий шоколад', 'Бенгальский огонь', 'Упаковка подарка', 'Завис Wi-Fi', 'Кот роняет ёлку'] },
-      { id: 'quiz', tab: '3. 🧠 Викторина', title: '🧠 Викторина', desc: '8 новогодних вопросов с вариантами и салютом за верный ответ!', type: 'quiz', items: [
-        { q: 'Какой напиток согревает лучше всего на новогоднем чаепитии?', opts: ['Горячий чай', 'Лёд', 'Холодный квас', 'Вода со снегом'], ans: 0 },
-        { q: 'В какой стране на Новый год съедают 12 виноградин под бой курантов?', opts: ['Испания', 'Япония', 'Канада', 'Египет'], ans: 0 },
-        { q: 'Как зовут мальчика из фильма «Один дома»?', opts: ['Гарри Поттер', 'Кевин Маккаллистер', 'Диппер', 'Том Сойер'], ans: 1 },
-        { q: 'Сколько ударов у курантов в новогоднюю полночь?', opts: ['5', '12', '24', '3'], ans: 1 },
-        { q: 'Как зовут снеговика из «Холодного сердца»?', opts: ['Олаф', 'Свен', 'Фрости', 'Кеша'], ans: 0 },
-        { q: 'В каком месяце есть 28 дней?', opts: ['Только в феврале', 'Во всех 12 месяцах', 'Только в декабре', 'Ни в одном'], ans: 1 },
-        { q: 'Какой год наступает сразу после 2026 года?', opts: ['2025', '2028', '2027', '2030'], ans: 2 },
-        { q: 'Главный цитрусовый аромат Нового года?', opts: ['Лимон', 'Лайм', 'Мандарин', 'Грейпфрут'], ans: 2 }
-      ]},
-      { id: 'who', tab: '4. 🪪 Кто я?', title: '🪪 Кто я? (На лоб)', desc: 'Игрок не смотрит на экран, а класс отвечает только «Да» или «Нет».', type: 'who', items: [['🎅','Дед Мороз'],['🍊','Мандарин'],['⏰','Будильник в 7 утра'],['🥗','Салат Оливье'],['📶','Wi-Fi роутер'],['⛄','Снеговик'],['🐧','Пингвин'],['💚','Гринч']] },
-      { id: 'tf', tab: '5. 🔍 Правда/Фейк', title: '🔍 Правда или фейк', desc: 'Решите командой, правда это или вымысел, затем раскройте ответ!', type: 'qa', items: [
-        ['В Японии на Новый год популярно заказывать ведро курицы из KFC.', 'Правда!'],
-        ['Снежинки на самом деле бесцветные и прозрачные, а не белые.', 'Правда!'],
-        ['Пингвины живут на Северном полюсе рядом с Дедом Морозом.', 'Фейк! Они живут в Антарктиде на Южном полюсе.'],
-        ['Первый чайный пакетик придумали для полётов в космос.', 'Фейк! Для торговых образцов в начале XX века.'],
-        ['Традиция украшать ёлку шарами появилась раньше электрических гирлянд.', 'Правда!'],
-        ['Слово «каникулы» связано с латинским названием звезды Сириус.', 'Правда!']
-      ]},
-      { id: 'pairs', tab: '6. 🎲 Пары', title: '🎲 Пары и челленджи', desc: 'Весёлые задания для дуэтов!', type: 'emojiText', items: [['🎭','Объясните друг другу новогодний фильм только жестами!'],['🎤','Сочините двустишие про чай и мандарины за 20 секунд!'],['🎁','Покажите распаковку подарка мечты без слов!'],['🐧','Станцуйте синхронный танец двух пингвинов!']] },
-      { id: 'fortune', tab: '7. 🥠 Печенье 2027', title: '🥠 Печенье 2027', desc: 'Нажмите на печенье или кнопку «Дальше»!', type: 'cookie', items: ['В 2027 году тебе попадётся самый лёгкий вариант на контрольной! 🍀','Жди неожиданных пятёрок и вкусных сюрпризов уже в январе! 🌟','Твой телефон наконец-то перестанет разряжаться на морозе! 🔋','Главный мем года придумаешь именно ты! 😎','Тебя ждёт море смеха, верных друзей и идеальные каникулы! ✨','Самое заветное желание сбудется! 🎄'] },
-      { id: 'emoji', tab: '8. 🎵 Эмодзи-хит', title: '🎵 Эмодзи-хит', desc: 'Угадайте новогоднюю песню или фильм по эмодзи!', type: 'emojiQA', items: [['🏠👦😱🎄','Один дома'],['🎄🎵❄️','В лесу родилась ёлочка'],['👸❄️⛄','Холодное сердце'],['💚🎁😠','Гринч'],['🚂⭐🔔','Полярный экспресс'],['🎄🔔🦌','Jingle Bells']] },
-      { id: 'taboo', tab: '9. 🚫 Табу', title: '🚫 Табу', desc: 'Объясните слово, НЕ называя 3 запретных слова!', type: 'taboo', items: [['Ёлка',['Зелёная','Иголки','Гирлянда']],['Мандарин',['Оранжевый','Новый год','Фрукт']],['Дед Мороз',['Подарки','Борода','Снегурочка']],['Чай',['Кружка','Кипяток','Заварка']],['Оливье',['Салат','Майонез','Горошек']],['Каникулы',['Отдых','Школа','Уроки']]] },
-      { id: 'auction', tab: '10. 🫖 Блиц-аукцион', title: '🫖 Блиц-аукцион', desc: 'Команды по очереди называют по одному предмету по теме.', type: 'emojiText', items: [['📣','Что можно повесить на новогоднюю ёлку?'],['🧁','Какие сладости лежат на праздничном столе?'],['🎁','Что можно подарить другу на Новый год?'],['☕','Что можно добавить в горячий чай?'],['🎬','Любимые новогодние фильмы?']] },
-      { id: 'anagram', tab: '11. 🔤 Анаграммы', title: '🔤 Анаграммы', desc: 'Соберите новогоднее слово из перемешанных букв!', type: 'qa', items: [['АЛЁК','ЁЛКА'],['РАМАНДИН','МАНДАРИН'],['ЛИГОРДЯНА','ГИРЛЯНДА'],['РАДОПОК','ПОДАРОК'],['КОЛХУШПА','ХЛОПУШКА'],['ВЕИОЛЬ','ОЛИВЬЕ']] },
-      { id: 'tot', tab: '12. ⚖️ Это или то?', title: '⚖️ Это или то?', desc: 'Голосуйте классом за лучший вариант!', type: 'versus', items: [['🍊 Мандарины','🍫 Шоколадные конфеты'],['☕ Чай с лимоном','🥛 Какао с маршмеллоу'],['🎄 Живая ёлка','✨ Искусственная ёлка'],['🎬 «Один дома»','💚 «Гринч»'],['🎆 Фейерверк','🎇 Бенгальские огни'],['🎮 Игры с друзьями','🛌 Спать до обеда']] },
-      { id: 'twister', tab: '13. 👅 Скороговорки', title: '👅 Скороговорки', desc: 'Произнесите скороговорку 3 раза подряд без ошибок!', type: 'emojiText', items: [['👅','Шла Саша по шоссе с мешком мандаринов и сушек.'],['👅','У ёлки иголки колки, а у хлопушки — хлопки громки.'],['👅','Тридцать три ёлочных шара три раза перевешивали.'],['👅','Чайник с чаем скучает, чашку чая встречает.']] },
-      { id: 'draw', tab: '14. ✏️ Вслепую', title: '✏️ Рисунок вслепую', desc: 'Нарисуйте задание с закрытыми глазами!', type: 'emojiText', items: [['🖌️','Нарисуй ёлку, звезду сверху и 3 подарка под ней!'],['🖌️','Нарисуй кружку с дымящимся чаем и печеньку рядом!'],['🖌️','Нарисуй кота в новогодней шапке!'],['🖌️','Нарисуй весёлого снеговика с морковкой!']] },
-      { id: 'clues', tab: '15. 🕵️ 3 подсказки', title: '🕵️ 3 подсказки', desc: 'Угадайте предмет по трём подсказкам!', type: 'qa', items: [['1) Круглый • 2) Блестит • 3) Висит на ветке','Ёлочный шар'],['1) Оранжевый • 2) Чистится руками','Мандарин'],['1) Бьют 12 раз • 2) Полночь','Куранты'],['1) Горячий • 2) С печеньем','Чай'],['1) Дёргаешь за нитку • 2) БАБАХ!','Хлопушка']] },
-      { id: 'gift', tab: '16. 🎁 Что в подарке?', title: '🎁 Что в подарке?', desc: 'Отгадайте, что спрятано внутри коробки!', type: 'qa', items: [['Мягкие, тёплые, носят дома.','Тёплые носки'],['Светятся в темноте на ёлке.','Гирлянда'],['Хрустит, внутри пожелание.','Печенье с предсказанием'],['Пишет разными цветами.','Набор ручек / фломастеров']] },
-      { id: 'emotion', tab: '17. 😜 Эмоция', title: '😜 Передай эмоцию', desc: 'Произнесите фразу с указанной эмоцией!', type: 'emojiText', items: [['😱','«Ой, кто съел последний мандарин?» — В ШОКЕ'],['🤖','«С наступающим Новым годом, 7 класс!» — РОБОТ'],['👑','«Налейте мне ещё горячего чая!» — КОРОЛЬ'],['🤫','«Завтра не будет контрольной!» — ШЁПОТОМ']] },
-      { id: 'story', tab: '18. 📖 История', title: '📖 Продолжи историю', desc: 'Каждая команда по очереди добавляет предложение!', type: 'emojiText', items: [['📖','Однажды 25 декабря в школьном чайнике появился...'],['📖','Дед Мороз перепутал адрес и пришёл на урок...'],['📖','Главный мандарин класса вдруг заговорил...'],['📖','Кот пробрался на новогоднее чаепитие...']] },
-      { id: 'odd', tab: '19. 🖐 5-е лишнее', title: '🖐 5-е лишнее', desc: 'Найдите лишнее слово!', type: 'qa', items: [['Ёлка • Гирлянда • Мишура • Хлопушка • Арбуз','Арбуз'],['Чай • Какао • Кофе • Кисель • Снеговик','Снеговик'],['Дед Мороз • Снегурочка • Олень • Будильник','Будильник'],['Декабрь • Январь • Февраль • Июль','Июль']] },
-      { id: 'fants', tab: '20. 🎟 Фанты', title: '🎟 Фанты', desc: 'Весёлые новогодние фанты!', type: 'emojiText', items: [['🎉','Изобрази, как ты радуешься пятёрке!'],['🏴‍☠️','Скажи тост как капитан корабля!'],['🎤','Произнеси «С наступающим!» 3 раза разным голосом!'],['💛','Пожелай соседу справа что-нибудь смешное!']] }
-    ];
-    let currentGameIdx = 0, currentItemIdx = 0;
-    function buildTabs() {
-      const nav = document.getElementById('tabs-grid'); if (!nav) return;
-      nav.innerHTML = GAMES.map((g, i) => `<button class="tab-btn ${i === 0 ? 'active' : ''}" onclick="showGame(${i})">${g.tab}</button>`).join('');
-    }
-    function showGame(idx) {
-      currentGameIdx = idx; currentItemIdx = 0;
-      document.getElementById('winners-view').classList.add('hidden');
-      document.getElementById('game-view').classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-      renderGame(); playClick();
-    }
-    function renderGame() {
-      safeRun(() => {
-        const g = GAMES[currentGameIdx];
-        document.getElementById('game-title').textContent = g.title;
-        document.getElementById('game-desc').textContent = g.desc;
-        const wheelStage = document.getElementById('wheel-stage'), cardStage = document.getElementById('card-stage'), controls = document.getElementById('game-controls');
-        if (g.type === 'wheel') {
-          wheelStage.classList.remove('hidden'); cardStage.classList.add('hidden'); controls.classList.add('hidden');
-          document.getElementById('game-counter').textContent = `Игра ${currentGameIdx + 1} / 20`; drawWheel(); return;
-        }
-        wheelStage.classList.add('hidden'); cardStage.classList.remove('hidden'); controls.classList.remove('hidden');
-        const len = g.items.length, item = g.items[currentItemIdx % len];
-        document.getElementById('game-counter').textContent = `${(currentItemIdx % len) + 1} / ${len}`;
-        const emojiEl = document.getElementById('card-emoji'), mainEl = document.getElementById('card-main'), extraEl = document.getElementById('card-extra'), ansEl = document.getElementById('card-answer');
-        const btnBlur = document.getElementById('btn-blur'), btnReveal = document.getElementById('btn-reveal');
-        emojiEl.className = 'emoji-hero hidden'; mainEl.className = 'big-text'; extraEl.innerHTML = ''; ansEl.className = 'answer-box';
-        btnBlur.classList.add('hidden'); btnReveal.classList.add('hidden');
-        if (g.type === 'blur') { mainEl.textContent = item; btnBlur.classList.remove('hidden'); }
-        else if (g.type === 'who') { emojiEl.textContent = item[0]; emojiEl.classList.remove('hidden'); mainEl.textContent = item[1]; btnBlur.classList.remove('hidden'); }
-        else if (g.type === 'emojiText') { emojiEl.textContent = item[0]; emojiEl.classList.remove('hidden'); mainEl.textContent = item[1]; }
-        else if (g.type === 'qa') { mainEl.textContent = item[0]; ansEl.textContent = `Ответ: ${item[1]}`; btnReveal.classList.remove('hidden'); }
-        else if (g.type === 'emojiQA') { emojiEl.textContent = item[0]; emojiEl.classList.remove('hidden'); mainEl.textContent = 'Угадайте песню или фильм!'; ansEl.textContent = `Ответ: ${item[1]}`; btnReveal.classList.remove('hidden'); }
-        else if (g.type === 'taboo') { mainEl.textContent = item[0]; extraEl.innerHTML = `<div class="chips-row">${item[1].map(w => `<span class="chip-bad">🚫 ${w}</span>`).join('')}</div>`; }
-        else if (g.type === 'versus') { mainEl.textContent = ''; extraEl.innerHTML = `<div class="versus-grid"><div class="versus-card">${item[0]}</div><div class="versus-or">ИЛИ</div><div class="versus-card">${item[1]}</div></div>`; }
-        else if (g.type === 'cookie') { emojiEl.textContent = '🥠'; emojiEl.className = 'emoji-hero fortune-cookie'; emojiEl.onclick = nextItem; mainEl.textContent = item; }
-        else if (g.type === 'quiz') {
-          mainEl.textContent = item.q;
-          extraEl.innerHTML = `<div class="options-grid">${item.opts.map((o, i) => `<button class="btn opt-btn" id="q-opt-${i}" onclick="answerQuiz(${i})"><span class="opt-letter">${['А','Б','В','Г'][i]}</span><span>${o}</span></button>`).join('')}</div>`;
-        }
+    function renderAutoModal() {
+      var as = state.autoScore;
+      var toggleBtn = document.getElementById("autoToggleBtn");
+      toggleBtn.textContent = "Режим: " + (as.enabled ? "ВКЛ" : "ВЫКЛ");
+      toggleBtn.className = "btn btn-sm " + (as.enabled ? "btn-emerald" : "btn-burgundy");
+      document.getElementById("pts1Btn").className = "btn btn-sm " + (as.points === 1 ? "btn-gold" : "");
+      document.getElementById("pts5Btn").className = "btn btn-sm " + (as.points === 5 ? "btn-gold" : "");
+      document.getElementById("pts10Btn").className = "btn btn-sm " + (as.points === 10 ? "btn-gold" : "");
+      var tb = document.getElementById("autoTeamButtons"); tb.innerHTML = "";
+      state.teams.forEach(function (team) {
+        var b = document.createElement("button"); b.className = "btn btn-sm"; b.textContent = "+ " + team.name;
+        b.onclick = function () { as.queue.push(team.id); persist(); renderAutoModal(); renderTurnBanner(); renderTeams(); };
+        tb.appendChild(b);
       });
-    }
-    function answerQuiz(i) {
-      const q = GAMES[currentGameIdx].items[currentItemIdx % GAMES[currentGameIdx].items.length], ans = document.getElementById('card-answer');
-      q.opts.forEach((_, idx) => { const b = document.getElementById(`q-opt-${idx}`); if (!b) return; b.disabled = true; if (idx === q.ans) b.classList.add('correct'); else if (idx === i) b.classList.add('wrong'); });
-      if (i === q.ans) { ans.className = 'answer-box show'; ans.textContent = '✅ Верно! Добавьте балл команде на табло!'; playSuccess(); launchConfetti(50); }
-      else { ans.className = 'answer-box show bad'; ans.textContent = `❌ Правильный ответ: ${q.opts[q.ans]}`; playWrong(); }
-    }
-    function toggleCardBlur() { playClick(); document.getElementById('card-main').classList.toggle('blurred'); }
-    function revealAnswer() { playSuccess(); document.getElementById('card-answer').classList.add('show'); }
-    function nextItem() {
-      const g = GAMES[currentGameIdx]; if (g.type === 'wheel') { spinWheel(); return; }
-      currentItemIdx++;
-      if (g.type === 'cookie') { const c = document.getElementById('card-emoji'); c.classList.remove('cracking'); void c.offsetWidth; c.classList.add('cracking'); launchConfetti(30); playSuccess(); }
-      else playClick();
-      renderGame();
-    }
-    function prevItem() { const g = GAMES[currentGameIdx]; if (g.type === 'wheel') return; currentItemIdx = (currentItemIdx - 1 + g.items.length) % g.items.length; playClick(); renderGame(); }
-
-    /* Секреты и УГАР-ТВ */
-    let secretMode = 'song', memeTimer = null, memeStep = 0;
-    function openSecretModal(mode) {
-      playClick(); secretMode = mode;
-      const m = { song: ['🤫','Секретный звук'], link: ['🎮','Секретный портал'], video: ['🎬','УГАР-ТВ'] }[mode];
-      document.getElementById('secret-emoji').textContent = m[0]; document.getElementById('secret-title').textContent = m[1];
-      document.getElementById('secret-input').value = ''; document.getElementById('secret-error').textContent = '';
-      document.getElementById('secret-modal').classList.add('open');
-      setTimeout(() => document.getElementById('secret-input').focus(), 40);
-    }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function submitSecret() {
-      const val = document.getElementById('secret-input').value.trim().toUpperCase(), err = document.getElementById('secret-error');
-      if (secretMode === 'song' && val === 'ОЛИВЬЕ2027') { closeModal('secret-modal'); startMemeSong(); launchConfetti(140); showToast('🔥 Пошла угарная мем-мелодия!'); }
-      else if (secretMode === 'link' && val === 'КУБИК777') { closeModal('secret-modal'); playSuccess(); window.open('https://anycube.ru/play-v2/', '_blank', 'noopener,noreferrer'); }
-      else if (secretMode === 'video' && val === 'ПЕЛЬМЕНЬ2027') { closeModal('secret-modal'); openTV(); showToast('🎬 Прямой эфир УГАР-ТВ!'); }
-      else { err.textContent = '❌ Неверный пароль!'; playWrong(); }
-    }
-    function playSlide(f0, f1, dur, type, vol) {
-      safeRun(() => {
-        if (!soundOn) return; const ac = getAC(); if (!ac) return;
-        const o = ac.createOscillator(), g = ac.createGain();
-        o.type = type || 'sawtooth'; o.frequency.setValueAtTime(f0, ac.currentTime);
-        o.frequency.exponentialRampToValueAtTime(Math.max(40, f1), ac.currentTime + dur);
-        g.gain.setValueAtTime(vol || 0.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
-        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
-      });
-    }
-    function startMemeSong() {
-      stopMemeSong(false); document.getElementById('stop-song-btn').classList.add('show');
-      const notes = [523, 659, 784, 1046, 880, 1175, 988, 1318], bass = [130, 98, 146, 110];
-      memeTimer = setInterval(() => {
-        const n = notes[memeStep % notes.length], b = bass[memeStep % bass.length];
-        playSlide(n, n * (memeStep % 2 === 0 ? 1.07 : 0.86), 0.14, 'square', 0.05);
-        if (memeStep % 2 === 0) playSlide(b * 2.2, b * 0.72, 0.18, 'sawtooth', 0.08);
-        memeStep++;
-      }, 170);
-    }
-    function stopMemeSong(fromRemote) {
-      if (memeTimer) { clearInterval(memeTimer); memeTimer = null; }
-      const b = document.getElementById('stop-song-btn'); if (b) b.classList.remove('show');
-      if (!fromRemote && bc) bc.postMessage({ type: 'stop' });
-    }
-    let tvOpen = false, tvPaused = false, tvRaf = null, tvAudio = null, tvFrame = 0, tvSprites = [];
-    const tvCaps = ['УГАР-ТВ • 7 КЛАСС!', 'КОГДА ДАЛИ ЧАЙ С ПЕЧЕНЬЕМ!', 'ТАНЦУЮЩИЙ МАНДАРИН!', 'ПЯТНИЦА 25 ДЕКАБРЯ!'];
-    const tvEmojis = ['🎅', '☕', '🍊', '🥟', '🪩', '🎄', '🧨', '😎'];
-    function initTvSprites(w, h) { tvSprites = Array.from({ length: 12 }, (_, i) => ({ e: tvEmojis[i % tvEmojis.length], x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 6 + 2, vy: (Math.random() - 0.5) * 6 + 2, s: 38 + Math.random() * 24, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.14 })); }
-    function openTV() {
-      stopMemeSong(false); tvOpen = true; tvPaused = false; tvFrame = 0;
-      document.getElementById('tv-pause-btn').textContent = '⏸ Пауза'; document.getElementById('tv-modal').classList.add('open');
-      const c = document.getElementById('tv-canvas'); c.width = c.parentElement.clientWidth || 800; c.height = c.parentElement.clientHeight || 450;
-      initTvSprites(c.width, c.height); startTvAudio(); drawTV();
-    }
-    function closeTV() { tvOpen = false; if (tvRaf) cancelAnimationFrame(tvRaf); if (tvAudio) clearInterval(tvAudio); document.getElementById('tv-modal').classList.remove('open'); }
-    function toggleTVPause() { tvPaused = !tvPaused; document.getElementById('tv-pause-btn').textContent = tvPaused ? '▶ Плей' : '⏸ Пауза'; if (tvPaused) { if (tvAudio) clearInterval(tvAudio); } else startTvAudio(); }
-    function restartTV() { tvFrame = 0; tvPaused = false; const c = document.getElementById('tv-canvas'); initTvSprites(c.width, c.height); startTvAudio(); }
-    function startTvAudio() {
-      if (tvAudio) clearInterval(tvAudio); let s = 0; const notes = [330, 440, 554, 659, 880, 587];
-      tvAudio = setInterval(() => { if (!tvOpen || tvPaused) return; playSlide(notes[s % notes.length] * 1.3, notes[s % notes.length] * 0.7, 0.12, 'square', 0.04); s++; }, 205);
-    }
-    function drawTV() {
-      if (!tvOpen) return;
-      const c = document.getElementById('tv-canvas'), ctx = c.getContext('2d'), w = c.width, h = c.height;
-      if (!tvPaused) tvFrame++;
-      const hue = (tvFrame * 4) % 360, g = ctx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, `hsl(${hue}, 82%, 22%)`); g.addColorStop(1, `hsl(${(hue + 140) % 360}, 82%, 22%)`);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      for (const s of tvSprites) {
-        if (!tvPaused) { s.x += s.vx; s.y += s.vy; s.r += s.vr; if (s.x < 22 || s.x > w - 22) s.vx *= -1; if (s.y < 22 || s.y > h - 22) s.vy *= -1; }
-        ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.r); ctx.font = `${Math.round(s.s)}px system-ui, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.e, 0, 0); ctx.restore();
-      }
-      const cap = tvCaps[Math.floor(tvFrame / 95) % tvCaps.length];
-      ctx.save(); ctx.translate(w / 2, h / 2 + Math.sin(tvFrame * 0.14) * 14);
-      ctx.font = `900 ${Math.max(18, Math.round(w / 18))}px system-ui, sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.strokeText(cap, 0, 0);
-      ctx.fillStyle = '#ffe08a'; ctx.fillText(cap, 0, 0); ctx.restore();
-      tvRaf = requestAnimationFrame(drawTV);
-    }
-
-    /* =====================================================
-       ПУЛЬТ (?remote=7A25) + ДИАГНОСТИКА PEERJS/WEBRTC
-    ===================================================== */
-    const urlParams = new URLSearchParams(location.search);
-    const remoteParam = urlParams.get('remote');
-    const isRemoteMode = remoteParam !== null;
-    const roomCode = (remoteParam && remoteParam.trim() ? remoteParam.trim() : '7A25').toUpperCase();
-    const HOST_PEER_ID = 'tea7-host-' + roomCode;
-    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('tea7_remote_' + roomCode) : null;
-
-    let peerInstance = null, hostDataConn = null, phoneDataConn = null;
-    let activeLocalStream = null, activeMediaCall = null, isPttActive = false, currentBoardUrl = '';
-
-    function setPeerStatus(text, state) {
-      const ids = ['pc-peer-status', 'remote-conn-status'];
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = text;
-        el.classList.remove('online', 'error');
-        if (state) el.classList.add(state);
+      var ql = document.getElementById("autoQueueList"); ql.innerHTML = "";
+      if (!as.queue.length) { ql.innerHTML = "<div class='muted'>Очередь пуста. Добавь команды выше.</div>"; return; }
+      as.queue.forEach(function (id, idx) {
+        var team = state.teams.find(function (t) { return t.id === id; }); if (!team) return;
+        var item = document.createElement("div"); item.className = "queue-item";
+        item.innerHTML = "<span>" + (idx + 1) + ". " + team.name + (idx === as.pointer % as.queue.length ? " 🎯" : "") + "</span>";
+        var rm = document.createElement("button"); rm.className = "btn btn-sm btn-burgundy"; rm.textContent = "✕";
+        rm.onclick = function () {
+          as.queue.splice(idx, 1); if (as.pointer >= as.queue.length) as.pointer = 0;
+          persist(); renderAutoModal(); renderTurnBanner(); renderTeams();
+        };
+        item.appendChild(rm); ql.appendChild(item);
       });
     }
 
-    function formatPeerError(err) {
-      const type = (err && (err.type || err.code)) || 'unknown';
-      const map = {
-        'peer-unavailable': 'peer-unavailable (ПК-хост ещё не в сети)',
-        'network': 'network (ошибка сигнального сервера / сети)',
-        'disconnected': 'disconnected (соединение разорвано)',
-        'browser-incompatible': 'browser-incompatible (WebRTC не поддерживается)',
-        'unavailable-id': 'unavailable-id (ID комнаты уже занят)',
-        'server-error': 'server-error (сбой сервера PeerJS)',
-        'socket-error': 'socket-error (ошибка WebSocket)'
-      };
-      return map[type] || String(type);
-    }
+    var EGGS = {
+      "ОЛИВЬЕ2027": "🥗 Секретный бонус «Оливье 2027» открыт! Всем праздничного настроения и +100 к удаче!",
+      "КУБИК777": "🎲 Секрет «Кубик 777» найден! Выпал счастливый бросок на весь 7 класс!",
+      "ПЕЛЬМЕНЬ2027": "🥟 Пасхалка «Пельмень 2027» активирована! Максимальный новогодний уют!"
+    };
 
-    function buildRemoteUrl() {
-      const u = new URL(location.href);
-      u.searchParams.set('remote', roomCode);
-      return u.toString();
-    }
-    function openRemoteModal() {
-      playClick();
-      document.getElementById('modal-room-code').textContent = roomCode;
-      document.getElementById('remote-link-text').textContent = buildRemoteUrl();
-      document.getElementById('remote-modal').classList.add('open');
-    }
-    function copyRemoteLink() {
-      safeRun(() => {
-        const ta = document.createElement('textarea');
-        ta.value = buildRemoteUrl(); document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta);
-        showToast('📋 Ссылка скопирована!');
-      });
-    }
-    function openRemoteTab() { window.open(buildRemoteUrl(), '_blank', 'noopener,noreferrer'); }
-    function sendRemote(msg) {
-      safeRun(() => {
-        if (bc) bc.postMessage(msg);
-        if (phoneDataConn && phoneDataConn.open) phoneDataConn.send(msg);
-      });
-    }
-    function syncState() {
-      safeRun(() => {
-        if (bc) bc.postMessage({ type: 'state', teams });
-        if (hostDataConn && hostDataConn.open) hostDataConn.send({ type: 'state', teams });
-      });
-    }
-
-    function handleIncomingCommand(m) {
-      safeRun(() => {
-        if (!m || typeof m !== 'object') return;
-        if (m.type === 'confetti') { launchConfetti(150); playFanfare(); }
-        if (m.type === 'winners') openWinnersTable(true);
-        if (m.type === 'next') nextItem();
-        if (m.type === 'song') startMemeSong();
-        if (m.type === 'tv') openTV();
-        if (m.type === 'stop') { stopMemeSong(true); closeTV(); }
-        if (m.type === 'pts' && teams[m.i]) changeScore(m.i, m.d);
-        if (m.type === 'state' && Array.isArray(m.teams)) { teams = m.teams; saveTeams(); renderTeams(); }
-        if (m.type === 'open_url' && m.url) openBoardUrl(m.url);
-        if (m.type === 'req_pc_cam' && !isRemoteMode) togglePcStream('cam', true);
-        if (m.type === 'req_pc_audio' && !isRemoteMode) togglePcStream('mic', true);
-      });
-    }
-
-    function renderRemoteTeams() {
-      const el = document.getElementById('remote-teams'); if (!el) return;
-      el.innerHTML = teams.map((t, i) => `
-        <div class="remote-team-row">
-          <div style="font-weight:800; font-size:14px;">${t.emoji} ${t.name} <span style="color:var(--gold);">(${t.score})</span></div>
-          <div style="display:flex; gap:5px;">
-            <button class="btn btn-glass" style="padding:6px 10px;" onclick="sendRemote({type:'pts', i:${i}, d:-1})">-1</button>
-            <button class="btn btn-glass" style="padding:6px 10px;" onclick="sendRemote({type:'pts', i:${i}, d:1})">+1</button>
-            <button class="btn btn-gold" style="padding:6px 10px;" onclick="sendRemote({type:'pts', i:${i}, d:3})">+3</button>
-          </div>
-        </div>`).join('');
-    }
-    if (bc) bc.onmessage = (e) => handleIncomingCommand(e.data);
-
-    /* Открытие ссылки на доске */
-    function normalizeUrl(raw) {
-      const u = String(raw || '').trim();
-      if (!u) return '';
-      return /^https?:\/\//i.test(u) ? u : 'https://' + u;
-    }
-    function sendBoardUrl() {
-      const input = document.getElementById('remote-url-input');
-      const url = normalizeUrl(input ? input.value : '');
-      if (!url) { showToast('Введите корректную ссылку'); return; }
-      sendRemote({ type: 'open_url', url });
-      showToast('🚀 Ссылка отправлена на доску');
-    }
-    function openBoardUrl(url) {
-      safeRun(() => {
-        currentBoardUrl = normalizeUrl(url); if (!currentBoardUrl) return;
-        document.getElementById('board-url-title').textContent = '🌐 ' + currentBoardUrl;
-        document.getElementById('board-url-frame').src = currentBoardUrl;
-        document.getElementById('board-url-modal').classList.add('open');
-        showToast('🌐 Открыта ссылка с пульта');
-      });
-    }
-    function openBoardUrlExternal() { if (currentBoardUrl) window.open(currentBoardUrl, '_blank', 'noopener,noreferrer'); }
-    function closeBoardUrl() {
-      document.getElementById('board-url-modal').classList.remove('open');
-      const f = document.getElementById('board-url-frame'); if (f) f.src = 'about:blank';
-    }
-
-    /* Динамическая загрузка PeerJS + явные коды ошибок */
-    function loadPeerScript(cb) {
-      try {
-        if (window.Peer) { cb(true); return; }
-        const s = document.createElement('script');
-        s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-        s.async = true;
-        s.onload = () => cb(!!window.Peer);
-        s.onerror = () => cb(false);
-        document.head.appendChild(s);
-      } catch (_) { cb(false); }
-    }
-
-    function bindCallEvents(call, isHost) {
-      call.on('stream', (remoteStream) => {
-        safeRun(() => {
-          const hasVideo = remoteStream.getVideoTracks().length > 0;
-          if (isHost) {
-            if (hasVideo) {
-              const wrap = document.getElementById('pc-cam-preview-wrap'), vid = document.getElementById('pc-remote-video'), ph = document.getElementById('pc-video-placeholder');
-              if (wrap) wrap.classList.remove('hidden');
-              if (vid) { vid.srcObject = remoteStream; vid.play().catch(() => {}); }
-              if (ph) ph.classList.add('hidden');
-              document.getElementById('remote-modal').classList.add('open');
-            } else {
-              const a = new Audio(); a.srcObject = remoteStream; a.autoplay = true; a.play().catch(() => {});
-              showToast('🎙 Входящий звук с телефона');
-            }
-          } else {
-            if (hasVideo) {
-              const vid = document.getElementById('remote-pc-video'), ph = document.getElementById('remote-video-placeholder');
-              if (vid) { vid.srcObject = remoteStream; vid.play().catch(() => {}); }
-              if (ph) ph.classList.add('hidden');
-            } else {
-              const aud = document.getElementById('remote-pc-audio');
-              if (aud) { aud.srcObject = remoteStream; aud.play().catch(() => {}); }
-              showToast('🎧 Звук с ПК подключён');
-            }
-          }
-        });
-      });
-    }
-
-    function reconnectPeer(showMsg) {
-      safeRun(() => {
-        if (peerInstance) { try { peerInstance.destroy(); } catch (_) {} peerInstance = null; }
-        hostDataConn = null; phoneDataConn = null;
-        if (showMsg) showToast('🔄 Переподключение WebRTC…');
-        initWebRTC();
-      });
-    }
-
-    function initWebRTC() {
-      if (!navigator.mediaDevices && !window.RTCPeerConnection) {
-        setPeerStatus('❌ browser-incompatible (fallback: BroadcastChannel)', 'error');
-        return;
-      }
-      setPeerStatus('⏳ Загрузка PeerJS…', '');
-      loadPeerScript((ok) => {
-        if (!ok) {
-          setPeerStatus('⚠️ Ошибка загрузки PeerJS • BroadcastChannel', 'error');
-          return;
-        }
-        try {
-          const cfg = {
-            config: {
-              iceServers: [
-                { urls: 'stun:stun.l.google.com:19302' },
-                { urls: 'stun:global.stun.twilio.com:3478' }
-              ]
-            }
-          };
-          if (!isRemoteMode) {
-            peerInstance = new Peer(HOST_PEER_ID, cfg);
-            peerInstance.on('open', () => setPeerStatus(`🟢 ПК готов (${roomCode}) • ждём телефон`, 'online'));
-            peerInstance.on('connection', (conn) => {
-              hostDataConn = conn;
-              setPeerStatus('🟢 Телефон подключён по WebRTC!', 'online');
-              conn.on('open', () => syncState());
-              conn.on('data', (d) => handleIncomingCommand(d));
-              conn.on('close', () => setPeerStatus('🟡 Телефон отключился • BroadcastChannel', ''));
-            });
-            peerInstance.on('call', (call) => { call.answer(); bindCallEvents(call, true); });
-            peerInstance.on('error', (err) => setPeerStatus(`❌ ${formatPeerError(err)} • BroadcastChannel`, 'error'));
-            peerInstance.on('disconnected', () => setPeerStatus('🟡 disconnected • нажмите «Переподключить»', 'error'));
-          } else {
-            peerInstance = new Peer(cfg);
-            peerInstance.on('open', () => {
-              setPeerStatus(`⏳ Подключение к ${roomCode}…`, '');
-              phoneDataConn = peerInstance.connect(HOST_PEER_ID, { reliable: true });
-              phoneDataConn.on('open', () => { setPeerStatus(`🟢 Подключено к ПК (${roomCode})`, 'online'); syncState(); });
-              phoneDataConn.on('data', (d) => handleIncomingCommand(d));
-              phoneDataConn.on('close', () => setPeerStatus('🟡 disconnected • BroadcastChannel', 'error'));
-              phoneDataConn.on('error', (err) => setPeerStatus(`❌ ${formatPeerError(err)}`, 'error'));
-            });
-            peerInstance.on('call', (call) => { call.answer(); bindCallEvents(call, false); });
-            peerInstance.on('error', (err) => setPeerStatus(`❌ ${formatPeerError(err)} • BroadcastChannel`, 'error'));
-            peerInstance.on('disconnected', () => setPeerStatus('🟡 disconnected • нажмите «Переподключить»', 'error'));
-          }
-        } catch (err) {
-          setPeerStatus(`❌ ${formatPeerError(err)} • BroadcastChannel`, 'error');
-        }
-      });
-    }
-
-    function stopStream(stream) { if (stream) { try { stream.getTracks().forEach(t => t.stop()); } catch (_) {} } }
-    function stopAllPcMedia() {
-      stopStream(activeLocalStream); activeLocalStream = null;
-      if (activeMediaCall) { try { activeMediaCall.close(); } catch (_) {} activeMediaCall = null; }
-      const wrap = document.getElementById('pc-cam-preview-wrap'); if (wrap) wrap.classList.add('hidden');
-    }
-    function stopAllPhoneMedia() {
-      stopStream(activeLocalStream); activeLocalStream = null;
-      if (activeMediaCall) { try { activeMediaCall.close(); } catch (_) {} activeMediaCall = null; }
-      const micBtn = document.getElementById('phone-mic-btn'); if (micBtn) micBtn.textContent = '🎙 Микрофон: ВЫКЛ';
-      const ph = document.getElementById('remote-video-placeholder'); if (ph) ph.classList.remove('hidden');
-    }
-    function togglePcStream(kind, forceOn) {
-      safeRun(async () => {
-        if (!peerInstance || !hostDataConn || !hostDataConn.peer) { showToast('⚠️ Сначала подключите телефон по WebRTC'); return; }
-        if (activeLocalStream && !forceOn) { stopAllPcMedia(); showToast('⏹ Трансляция остановлена'); return; }
-        stopAllPcMedia();
-        try {
-          activeLocalStream = await navigator.mediaDevices.getUserMedia(kind === 'cam' ? { video: true, audio: true } : { audio: true, video: false });
-          activeMediaCall = peerInstance.call(hostDataConn.peer, activeLocalStream);
-          bindCallEvents(activeMediaCall, true);
-          showToast(kind === 'cam' ? '📹 Камера ПК → Телефон' : '🎧 Звук ПК → Телефон');
-        } catch (_) { showToast('❌ Нет доступа к камере/микрофону ПК'); }
-      });
-    }
-    function togglePhoneStream(kind) {
-      safeRun(async () => {
-        if (!peerInstance || !phoneDataConn) { showToast('⚠️ Ожидайте подключения WebRTC к ПК'); return; }
-        if (activeLocalStream && kind === 'mic' && !isPttActive) { stopAllPhoneMedia(); showToast('🎙 Микрофон выключен'); return; }
-        stopAllPhoneMedia();
-        try {
-          activeLocalStream = await navigator.mediaDevices.getUserMedia(kind === 'cam' ? { video: true, audio: true } : { audio: true, video: false });
-          activeMediaCall = peerInstance.call(HOST_PEER_ID, activeLocalStream);
-          bindCallEvents(activeMediaCall, false);
-          if (kind === 'mic') document.getElementById('phone-mic-btn').textContent = '🎙 Микрофон: ВКЛ';
-          showToast(kind === 'cam' ? '🤳 Камера телефона → ПК' : '🎙 Голос телефона → ПК');
-        } catch (_) { showToast('❌ Нет доступа к камере/микрофону'); }
-      });
-    }
-    function requestPcAudio() { sendRemote({ type: 'req_pc_audio' }); showToast('🎧 Запрос звука с ПК отправлен'); }
-    function toggleRemoteVideoMute() {
-      const vid = document.getElementById('remote-pc-video'), btn = document.getElementById('remote-vid-mute-btn');
-      if (!vid || !btn) return; vid.muted = !vid.muted; btn.textContent = vid.muted ? '🔇 Без звука' : '🔊 Звук видео';
-    }
-    function startPTT() { isPttActive = true; document.getElementById('ptt-btn').classList.add('active'); togglePhoneStream('mic'); }
-    function stopPTT() { if (!isPttActive) return; isPttActive = false; document.getElementById('ptt-btn').classList.remove('active'); stopAllPhoneMedia(); }
-
-    /* Инициализация */
-    window.addEventListener('resize', resizeCanvases);
-    window.addEventListener('DOMContentLoaded', () => {
-      safeRun(() => {
-        resizeCanvases();
-        animateBg();
-        const remoteRoomLabel = document.getElementById('remote-room-label');
-        if (remoteRoomLabel) remoteRoomLabel.textContent = roomCode;
-        if (isRemoteMode) {
-          document.getElementById('mainApp').classList.add('hidden');
-          document.getElementById('dock').classList.add('hidden');
-          document.getElementById('remoteView').classList.remove('hidden');
-          renderRemoteTeams();
-          initWebRTC();
-          syncState();
-          return;
-        }
-        buildTabs();
-        renderTeams();
-        showGame(0);
-        initWebRTC();
-        syncState();
-      });
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    document.querySelectorAll("[data-close]").forEach(function (btn) {
+      btn.onclick = function () { closeModal(btn.getAttribute("data-close")); };
     });
+
+    document.getElementById("btnPrevTask").onclick = prevTask;
+    document.getElementById("btnNextTask").onclick = nextTask;
+    document.getElementById("btnRandTask").onclick = randTask;
+    document.getElementById("btnSpinWheel").onclick = spinWheel;
+    document.getElementById("dockSpin").onclick = spinWheel;
+    document.getElementById("dockConfetti").onclick = function () { fireConfetti(100); beep(700, 140, "triangle"); };
+    document.getElementById("dockNext").onclick = nextTask;
+    document.getElementById("dockLink").onclick = function () { openModal("modalRemote"); };
+
+    document.getElementById("btnSoundToggle").onclick = function () {
+      state.soundOn = !state.soundOn;
+      this.textContent = "🔊 Звук: " + (state.soundOn ? "ВКЛ" : "ВЫКЛ");
+    };
+    document.getElementById("btnAutoNextToggle").onclick = function () {
+      state.autoNext = !state.autoNext;
+      this.textContent = "⏩ Автопереход: " + (state.autoNext ? "ВКЛ" : "ВЫКЛ");
+    };
+    document.getElementById("btnMarkDone").onclick = function () {
+      var team = advanceAutoScoreTeam();
+      if (team) { fireConfetti(35); beep(660, 120, "triangle"); }
+      else { renderAutoModal(); openModal("modalAutoScore"); }
+    };
+
+    document.getElementById("btnAddTeam").onclick = function () {
+      var inp = document.getElementById("newTeamInput"); var name = inp.value.trim(); if (!name) return;
+      state.teams.push({ id: "t" + Date.now(), name: name, score: 0 }); inp.value = "";
+      persist(); renderTeams();
+    };
+    document.getElementById("btnResetScores").onclick = function () {
+      state.teams.forEach(function (t) { t.score = 0; }); persist(); renderTeams();
+    };
+
+    function showWinners() {
+      var sorted = state.teams.slice().sort(function (a, b) { return b.score - a.score; });
+      var wl = document.getElementById("winnersList"); wl.innerHTML = "";
+      sorted.forEach(function (t, i) {
+        var medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "🏅";
+        var row = document.createElement("div"); row.className = "queue-item";
+        row.innerHTML = "<span><b>" + medal + " " + t.name + "</b></span><span style='color:var(--gold2); font-weight:800;'>" + t.score + "</span>";
+        wl.appendChild(row);
+      });
+      fireConfetti(90); openModal("modalWinners");
+    }
+    document.getElementById("btnWinners").onclick = showWinners;
+    document.getElementById("dockWinners").onclick = showWinners;
+
+    function openAutoScore() { renderAutoModal(); openModal("modalAutoScore"); }
+    document.getElementById("btnAutoScoreHeader").onclick = openAutoScore;
+    document.getElementById("btnAutoScoreSide").onclick = openAutoScore;
+    document.getElementById("autoToggleBtn").onclick = function () {
+      state.autoScore.enabled = !state.autoScore.enabled; persist(); renderAutoModal(); renderTurnBanner(); renderTeams();
+    };
+    document.getElementById("pts1Btn").onclick = function () { state.autoScore.points = 1; persist(); renderAutoModal(); renderTurnBanner(); };
+    document.getElementById("pts5Btn").onclick = function () { state.autoScore.points = 5; persist(); renderAutoModal(); renderTurnBanner(); };
+    document.getElementById("pts10Btn").onclick = function () { state.autoScore.points = 10; persist(); renderAutoModal(); renderTurnBanner(); };
+    document.getElementById("btnAutoAllOrder").onclick = function () {
+      state.autoScore.queue = state.teams.map(function (t) { return t.id; });
+      state.autoScore.pointer = 0; state.autoScore.enabled = true;
+      persist(); renderAutoModal(); renderTurnBanner(); renderTeams();
+    };
+    document.getElementById("btnAutoClearQueue").onclick = function () {
+      state.autoScore.queue = []; state.autoScore.pointer = 0;
+      persist(); renderAutoModal(); renderTurnBanner(); renderTeams();
+    };
+
+    document.getElementById("btnOpenEggs").onclick = function () { openModal("modalEggs"); };
+    document.getElementById("btnCheckEgg").onclick = function () {
+      var val = document.getElementById("eggInput").value.trim().toUpperCase();
+      var res = document.getElementById("eggResult");
+      if (EGGS[val]) {
+        res.className = "feedback show ok"; res.textContent = EGGS[val];
+        if (state.eggsFound.indexOf(val) === -1) state.eggsFound.push(val);
+        persist(); fireConfetti(100); beep(880, 220, "triangle");
+      } else {
+        res.className = "feedback show bad"; res.textContent = "❌ Неверный пароль. Попробуй ещё!";
+        beep(220, 180, "sawtooth");
+      }
+    };
+
+    document.getElementById("btnOpenRemote").onclick = function () { openModal("modalRemote"); };
+    document.getElementById("btnOpenBoardUrl").onclick = function () {
+      var url = document.getElementById("boardUrlInput").value.trim(); if (!url) return;
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      window.open(url, "_blank", "noopener");
+    };
+    document.getElementById("btnCopyHostUrl").onclick = function () {
+      var u = new URL(location.href); u.searchParams.delete("remote");
+      navigator.clipboard && navigator.clipboard.writeText(u.toString());
+      document.getElementById("copyStatus").textContent = "Ссылка скопирована: " + u.toString();
+    };
+    document.getElementById("btnOpenLocalRemote").onclick = function () {
+      var u = new URL(location.href); u.searchParams.set("remote", "1");
+      window.open(u.toString(), "_blank", "noopener");
+    };
+
+    document.getElementById("btnRemoteOpenUrl").onclick = function () {
+      var url = document.getElementById("remoteUrlInput").value.trim(); if (!url) return;
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      window.open(url, "_blank", "noopener");
+    };
+    document.getElementById("rConfetti").onclick = function () { fireConfetti(80); };
+    document.getElementById("rNext").onclick = nextTask;
+    document.getElementById("rPrev").onclick = prevTask;
+    document.getElementById("rHost").onclick = function () {
+      var u = new URL(location.href); u.searchParams.delete("remote"); location.href = u.toString();
+    };
+
+    renderContests();
+    renderTask();
+    renderTeams();
+    drawWheel(0);
+    updateTimerUI();
+  })();
   </script>
 </body>
 </html>
